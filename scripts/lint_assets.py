@@ -9,7 +9,7 @@
   - references/styles/*.html     按完整正文片段校验
   - examples/*.html              按预览成品校验（只看 #article-content 内容层）
   - references/**/*.md 里的 ```html 代码块   按组件片段校验
-  - references/styles/*.md       额外检查“风格包完备度”：必备章节是否齐全、10 类展开组件是否齐（含 A–J）
+  - references/styles/*.md       额外检查“风格包完备度”：必备章节是否齐全、10 类展开组件（A–J）是否齐、展开的 html 块 ≥ 12
 
 退出码: 0 全部通过；1 有 ERROR（--strict 下有 WARN 也算失败）。
 """
@@ -49,7 +49,7 @@ REQUIRED_SECTIONS = [
 REQUIRED_COMPONENTS = [
     "### A. 封面标题卡", "### B. 目录卡", "### C. 金句 / 引用卡", "### D. 要点 / 小贴士卡",
     "### E. 编号步骤卡", "### F. 装饰分割线", "### G. 文末签名卡",
-    "### H. 章节标题·进阶版", "### I. 高亮子标题", "### J. 互动三联胶囊",
+    "### H. 章节标题·进阶版", "### I. 高亮子标题", "### J. 文末互动三联卡",
 ]
 
 

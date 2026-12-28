@@ -32,44 +32,42 @@
 | `border-radius` | 圆角 `table` 必须配 `border-collapse: separate; border-spacing: 0;` |
 | `width`（百分比）、`max-width`、`height` | 固定像素宽度 ≤ 350px；图片用 `max-width` |
 | `vertical-align` | 表格单元格对齐 |
-| `display: block / inline`、`display: flex`（有限） | flex 可用但不乱用；排版组件库默认用 `table` 布局，最稳 |
+| `display: block / inline / flex / inline-block` | 都可用：flex / inline-block 用于横向卡片条、三联图标、标签行；正文段落与卡片网格仍推荐 `table`，稳且好控宽 |
 | `text-decoration: underline`、`<s>`/`<del>` | 删除线用 `s`/`del` |
 | `word-break: break-all` | 长网址、长代码行防溢出 |
 | `opacity` | 次要信息可用，不建议低于 0.6 |
-| `linear-gradient(...)` | 只做无文字的装饰条；文字背景优先纯色，否则校验器会提示 |
+| `linear-gradient(...)` | 渐变背景可用（封面、装饰条、色块）；不要用 `background-clip: text` 做文字渐变 |
+| `box-shadow`、`overflow-x: scroll`、`transform` | `box-shadow` 做卡片浮层、`overflow-x: scroll` 做横向滑动卡片条（配“左右滑动”提示）、轻微 `transform` 装饰，现代微信都可渲染 |
 
 ### 慎用（校验器会报 WARN）
 
 | 写法 | 问题 | 替代 |
 |------|------|------|
-| `display: inline-block` | 上下 padding 在微信里常失效、宽高不稳 | 嵌套 `table` 单元格 |
 | `overflow: hidden` | 可能被剥离，别拿它裁切文字；图片圆角靠容器 padding | 去掉或只用在非文字装饰 |
-| `box-shadow` | 部分安卓版本忽略 | 用 `border` + 浅底区分 |
-| `z-index`、`transition`、`animation`、`transform` | 基本无效或在多数端被忽略 | 不要靠它们表达层级或动效 |
-| `calc()` | 兼容性不稳 | 写固定值或百分比 |
+| `z-index`、`transition`、`animation` | 基本无效 | 不要靠它们表达层级或动效 |
 | 伪类/伪元素 `:hover`、`::before` 等 | 不支持 | 直接写内容或删掉 |
-| `figure` / `figcaption` | 可能被改写 | 用 `p` / `section` |
-| 文字背景渐变 | 深色模式会混合成纯色 | 文字底纹用纯色浅底 |
+| `div` / `figure` / `figcaption` | 微信会改写成 `section` / `p` | 直接用 `section`、`p` |
+| 内联 `svg` | 可能被编辑器清掉 | 图标优先用字符（♥ ↗ ★）或 emoji，并配文字标签 |
 | 固定宽度 150–350px | 没配 `max-width` 在窄屏可能溢出 | 加 `max-width: 100%` |
 | 下划线太多 / 锚点加粗太多 | 全篇到处都是重点等于没有重点 | 每段 ≤1 处下划线、标记段落 ≤75%、锚点加粗 ≤5 处 |
 | 中文语境半角标点、英文直引号 | 排版不统一，也是高频返工点 | 按 `SKILL.md` 标点规范化处理 |
 
 ### 禁止（ERROR，粘贴后必出问题）
 
-- 标签：`<style>`、`<script>`、`<div>`、`<link>`、`<form>`、`<input>`、`<button>`、`<textarea>`、`<select>`、`<video>`、`<audio>`、`<canvas>`、`<iframe>`、`<object>`、`<embed>`、`<meta>`、`<title>`、`<head>`、`<body>`、`<html>`、`<foreignObject>`
+- 标签：`<style>`、`<script>`、`<link>`、`<form>`、`<input>`、`<button>`、`<textarea>`、`<select>`、`<video>`、`<audio>`、`<canvas>`、`<iframe>`、`<object>`、`<embed>`、`<meta>`、`<title>`、`<head>`、`<body>`、`<html>`、`<foreignObject>`
 - SVG 动画标签：`<animate>`、`<animateTransform>`、`<animateMotion>`、`<set>`；SVG 内 `url(#id)` 引用（WARN）
 - 属性：`class`、`id`、`on*` 事件；正文里的 `<a href="...">` 一律改用脚注；属性引号被转义（`style=\"...\"`）会截断样式
-- 样式：`position: fixed/absolute/sticky`、`float`、`@media`/`@keyframes`/`@import`、`display: grid` / `inline-grid`、`var(--x)`、外链字体（`url(...woff/ttf/otf/eot)`）、外链背景图（`background...url(http...)`）、`white-space: pre` / `pre-wrap`
+- 样式：`position: fixed/absolute/sticky`、`float`、`@media`/`@keyframes`/`@import`、`display: grid` / `inline-grid`、`var(--x)`、外链字体（`url(...woff/ttf/otf/eot)`）、外链背景图（`background...url(http...)`）、`white-space: pre` / `pre-wrap`、`background-clip: text` / `-webkit-text-fill-color: transparent`（文字会被剥成透明）
 - 块级固定宽度超过 350px
 - 正文文本未包 `<span leaf="">`；内容层为空
 
-> 记住：**`display:inline-block` 不推荐，`flex` 可以用但本技能组件库统一用 table 布局**，所以生成时按 `components.md` 写就不会踩坑。
+> 记住：**`flex`、`inline-block`、`box-shadow`、渐变背景、横向滚动都可用**，真正的硬伤只有上面「禁止」那一组；默认组件库用 `table` 是为了稳和好控宽，不是不能用。
 
 ---
 
 ## 3. 标签与结构约定
 
-- 正文内容层只使用：`<table>`、`<tr>`、`<td>`、`<th>`、`<section>`、`<p>`、`<span>`、`<strong>`、`<em>`、`<u>`、`<s>`、`<del>`、`<sup>`、`<sub>`、`<br>`、`<img>`、静态内联 SVG（非必要不用）。
+- 正文内容层只使用：`<table>`、`<tr>`、`<td>`、`<th>`、`<section>`、`<p>`、`<span>`、`<strong>`、`<em>`、`<u>`、`<s>`、`<del>`、`<sup>`、`<sub>`、`<br>`、`<img>`；`<div>` 虽可用但会被改写，统一写 `<section>`；内联 SVG 慎用（优先字符图标）。
 - 标题不要用 `h1`–`h6`（会被编辑器改写样式），一律 `<p>` + 内联样式。
 - 所有样式内联；不允许 `class`/`id`。
 - **文字包裹**：每一个含中文/英文/数字的文本节点都要有 `leaf` 属性的祖先元素，通常直接写 `<span leaf="">文字</span>`；`<strong style="..."><span leaf="">文字</span></strong>` 里层也要包。
@@ -151,9 +149,10 @@
 | 写法 / 情况 | 级别 | 微信里的表现 | 正确做法 |
 |-------------|------|--------------|----------|
 | 文字没包 `<span leaf="">` | ERROR | 粘贴后样式大片丢失 | 每个文字节点包 leaf；装饰空元素用 `<span leaf=""><br></span>` |
-| `<style>` / `<script>` / `<div>` / class / id | ERROR | 被剥离 | 内联样式 + 基础标签 |
-| `display:grid` / `inline-grid` | ERROR | 布局失效 | `table` 或有限 `flex` |
-| `display:inline-block` | WARN | 上下 padding 失效 | 嵌套 table 单元格 |
+| `<style>` / `<script>` / class / id | ERROR | 被剥离 | 内联样式 + 基础标签 |
+| `display:grid` / `inline-grid` | ERROR | 布局失效 | `table` 或 `flex` |
+| `background-clip:text` / 文字透明填充 | ERROR | 文字看不见 | 纯色文字 + 纯色/渐变卡片底 |
+| `div` / `figure` / 内联 `svg` | WARN | 被改写或被清掉 | `section` / 字符图标 |
 | `position` / `float` | ERROR | 被移除或错位 | 正常流 + table |
 | `overflow:hidden` | WARN | 可能被剥离 | 不用它裁文字/图片 |
 | `white-space:pre` / `pre-wrap` | ERROR | 源码缩进变巨大空白 | 代码逐行写 `<p>` + 全角空格缩进 |
@@ -164,7 +163,6 @@
 | 正文 `<a href>` | ERROR | 不可点/被过滤 | 上标 `[n]` + 参考资料 |
 | 外层无底色 | WARN | 粘贴后底色丢失 | 外层 `td` 写不透明 `background-color` |
 | 整页深色底 | 设计禁止 | 白字落白底/深色反转 | 局部深色 `td` 卡片 |
-| 文字渐变底 | WARN | 深色模式混成纯色 | 文字底纹用纯色 |
 | `<strong>` 上写 `font-size`/`border-bottom` | WARN | 编辑器重写样式 | 字号、下划线放外层 `<span>` |
 | 中文半角标点 / 直引号 | WARN | 观感不统一 | 中文语境全角化，代码区不动 |
 | 下划线/加粗过多 | WARN | 满屏重点 | 每段 ≤1 处划线、锚点 ≤5 |

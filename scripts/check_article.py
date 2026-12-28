@@ -11,12 +11,17 @@
   - 文件里存在 id="article-content" 的元素时，只检查它内部（预览外壳不参与）
   - 否则把整个文件当作正文内容层
 
-主要规则:
-  ERROR  禁用标签/属性、危险样式（定位/浮动/grid/变量/外部字体/white-space:pre）、
-         <a href>、属性引号转义、文本未用 <span leaf=""> 包裹、表格属性与单元格边框、
-         圆角表格缺 separate、固定宽度超限、空内容、结构错误
-  WARN   中文语境半角标点与英文直引号、顶层对齐/底色不完整、文字渐变底、
-         <div>/figure、inline-block、关键词划线过多、锚点加粗过多、图片样式建议等
+检查分两层（默认只拦 ERROR；加 --strict 时 WARN 也算不通过）：
+  ERROR  平台硬伤：禁用标签/属性、外链与外部字体、定位/浮动/grid/CSS 变量/@media、
+         white-space:pre、background-clip:text、<a href>、属性引号转义、
+         文本未用 <span leaf=""> 包裹、表格属性与单元格边框、圆角表格缺 separate、
+         固定宽度超限、空内容、结构错误
+  WARN   兼容性提醒与编辑建议：div/figure 会被改写、SVG 可能被清、overflow:hidden、
+         z-index/动画/伪元素无效、中文半角标点、顶层对齐/底色不完整、
+         关键词划线过多、锚点加粗过多、字体不在系统字体白名单、图片样式建议等
+
+注：flex、inline-block、box-shadow、线性渐变背景、overflow-x 横向滚动都按"可用"处理，
+不再报错或警告（微信现代版本能正常渲染；只有 background-clip:text 文字裁切会被拦）。
 
 退出码: 0 通过（--strict 下还要求 0 WARN）；1 未通过；2 文件无法读取。
 """
@@ -42,7 +47,7 @@ BLOCK_TAGS = {
 }
 
 FORBIDDEN_TAGS = {
-    "style", "script", "div", "link", "form", "input", "button",
+    "style", "script", "link", "form", "input", "button",
     "textarea", "select", "option", "video", "audio", "canvas", "iframe",
     "object", "embed", "meta", "title", "head", "body", "html",
     "foreignobject", "animate", "animatetransform", "animatemotion", "set",
@@ -59,13 +64,11 @@ STYLE_RULES = [
     (r"url\s*\([^)]*\.(?:woff2?|ttf|otf|eot)\b", "ERROR", "外部字体不被支持，只用系统字体"),
     (r"background(?:-image)?\s*:[^;]*url\s*\(\s*['\"]?https?://", "ERROR", "外链背景图会被屏蔽"),
     (r"white-space\s*:\s*pre", "ERROR", "white-space:pre/pre-wrap 不适合公众号代码块，请改成每行一个 <p>"),
-    (r"display\s*:\s*inline-block\b", "WARN", "display:inline-block 上下 padding 易失效，优先用嵌套 table 单元格"),
-    (r"overflow\s*:\s*hidden\b", "WARN", "overflow:hidden 可能被剥离，非必要不用（尤其不要用它裁切文字）"),
+    (r"background-clip\s*:\s*text\b", "ERROR", "background-clip:text 文字渐变会被剥离，文字可能看不见，请改用纯色"),
+    (r"text-fill-color\s*:\s*transparent", "ERROR", "-webkit-text-fill-color:transparent 会让文字不可见，请改用纯色"),
+    (r"overflow\s*:\s*hidden\b", "WARN", "overflow:hidden 可能被剥离，别拿它裁切文字（图片圆角装饰可接受）"),
     (r"z-index\s*:", "WARN", "z-index 在公众号内基本无效"),
     (r"(?:transition|animation)\s*:", "WARN", "过渡/动画在公众号内无效"),
-    (r"transform\s*:", "WARN", "transform 多数版本会被忽略，不要依赖它排版"),
-    (r"calc\s*\(", "WARN", "calc() 兼容性不稳定，尽量写固定值或百分比"),
-    (r"box-shadow\s*:", "WARN", "box-shadow 部分安卓版本会忽略，不要作为唯一视觉区分"),
     (r"::?(?:before|after|hover|focus|active|visited)\b", "WARN", "伪元素/交互伪类在公众号内无效"),
 ]
 
@@ -366,6 +369,10 @@ class Checker(HTMLParser):
 
         if tag == "figure" or tag == "figcaption":
             self.add("WARN", f"<{tag}> 可能被微信改写，建议改用 p/section")
+        if tag == "div":
+            self.add("WARN", "<div> 会被微信改写成 section，建议直接写 section 或 p")
+        if tag == "svg":
+            self.add("WARN", "内联 SVG 可能被公众号编辑器清掉，请保证旁边有文字/符号兜底，或改用字符图标")
 
         # SVG 内部引用
         for key in ("fill", "stroke", "filter", "clip-path", "mask", "style"):
@@ -541,10 +548,6 @@ class Checker(HTMLParser):
             return
         self.visible = True
         self.text_nodes += 1
-        if self.gradient_active and not self.gradient_warned:
-            self.gradient_warned = True
-            self.add("WARN", "文字所在区域使用渐变底色，深色模式下可能被混合成纯色影响可读性；文字底纹优先纯色")
-
         if self.leaf_depth == 0:
             parent = next((t for t, *_ in reversed(self.stack)), "(root)")
             if len(self.unwrapped) < 8:

@@ -108,55 +108,55 @@ FONT_MONO      FONT_MONO（终端标签、编号、代码）
 </table>
 ```
 
-### B. 目录卡（章节 ≥ 3 时使用，标题照抄原标题 + 编号）
+### B. 目录卡（横向滑动卡片条；章节 ≥ 3 时使用，标题照抄原标题 + 编号；首卡主色高亮）
 
 ```html
 <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 20px;">
   <tr>
-    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 8px; padding-left: 2px; text-align: left;">
-      <p style="margin: 0; font-size: 12px; font-weight: bold; letter-spacing: 0.16em; color: #6d4fd1; line-height: 1.6; text-align: left;"><span leaf="">本文看点</span><span style="color: #6b7280; font-weight: normal; font-family: 'Courier New',Courier,monospace; font-size: 10px; letter-spacing: 0.08em;"><span leaf="">　INDEX</span></span></p>
+    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 10px; padding-left: 2px; text-align: left;">
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+        <tr>
+          <td style="width: 3px; background-color: #6d4fd1; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+          <td style="border: none; padding-left: 8px; font-size: 13px; font-weight: bold; color: #111111; letter-spacing: 0.1em; line-height: 1.5; text-align: left;"><span leaf="">目录</span><span style="color: #6b7280; font-weight: normal; font-size: 10px; font-family: 'Courier New',Courier,monospace; letter-spacing: 0.12em;"><span leaf="">　INDEX</span></span></td>
+          <td style="border: none; font-size: 10px; font-weight: bold; color: #6d4fd1; letter-spacing: 0.04em; line-height: 1.5; text-align: right;"><span leaf="">左右滑动 →</span></td>
+        </tr>
+      </table>
     </td>
   </tr>
   <tr>
-    <td style="border: none;">
-      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: separate; border-spacing: 6px;">
-        <tr>
-          <td style="width: 50%; background-color: #6d4fd1; border: none; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #ffffff; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 01</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #ffffff; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题一}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #e8f5ee; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标一}}</span></p>
-          </td>
-          <td style="width: 50%; background-color: #f7f8fa; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #6b7280; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 02</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题二}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标二}}</span></p>
-          </td>
-        </tr>
-        <tr>
-          <td style="width: 50%; background-color: #f7f8fa; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #6b7280; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 03</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题三}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标三}}</span></p>
-          </td>
-          <td style="width: 50%; background-color: #f7f8fa; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #6b7280; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 04</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题四}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标四}}</span></p>
-          </td>
-        </tr>
-        <tr>
-          <td style="width: 50%; background-color: #f7f8fa; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #6b7280; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 05</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题五}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标五}}</span></p>
-          </td>
-          <td style="width: 50%; background-color: #f7f8fa; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 11px; padding-right: 10px; padding-bottom: 10px; padding-left: 11px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 5px; font-size: 10px; font-weight: bold; letter-spacing: 0.14em; color: #6b7280; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 06</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.45; text-align: left;"><span leaf="">{{章节标题六}}</span></p>
-            <p style="margin: 0; font-size: 11px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标六}}</span></p>
-          </td>
-        </tr>
-      </table>
+    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 4px; padding-left: 0; text-align: left;">
+      <section style="overflow-x: scroll; white-space: nowrap; padding-top: 2px; padding-right: 0; padding-bottom: 8px; padding-left: 2px; text-align: left;">
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #6d4fd1; border: none; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #ffffff; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 01</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #ffffff; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题一}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #e6e0ff; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标一}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #6d4fd1; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 02</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题二}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标二}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #6d4fd1; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 03</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题三}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标三}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #6d4fd1; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 04</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题四}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标四}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #6d4fd1; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 05</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题五}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标五}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: #e5e7eb; border-radius: 8px; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #6d4fd1; font-family: 'Courier New',Courier,monospace; line-height: 1.4; text-align: left;"><span leaf="">PART 06</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #111111; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{章节标题六}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: #6b7280; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标六}}</span></p>
+      </section>
+      </section>
     </td>
   </tr>
 </table>
@@ -278,14 +278,43 @@ FONT_MONO      FONT_MONO（终端标签、编号、代码）
 <p style="margin-top: 22px; margin-bottom: 12px; font-size: 0; line-height: 0; text-align: left;"><span style="display: inline; background-color: #e6fbff; color: #0e7490; font-size: 16px; font-weight: bold; padding-top: 3px; padding-right: 8px; padding-bottom: 3px; padding-left: 8px; border-radius: 4px; letter-spacing: 0.02em; line-height: 1.6;"><span leaf="">{{小节标题}}</span></span></p>
 ```
 
-### J. 互动三联胶囊（点赞 / 转发 / 推荐，仅轻修/激进档可选，放在签名卡内）
+### J. 文末互动三联卡（引导语 + 点赞/转发/推荐图标块 + 尾部小字，轻修/激进档放在签名卡之后）
 
 ```html
-<table border="0" cellpadding="0" cellspacing="0" style="margin-top: 14px; margin-right: auto; margin-bottom: 0; margin-left: auto; border-collapse: separate; border-spacing: 6px;">
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 22px; margin-bottom: 4px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
   <tr>
-    <td style="background-color: #f3efff; color: #6d4fd1; border: none; border-radius: 20px; padding-top: 4px; padding-right: 14px; padding-bottom: 4px; padding-left: 14px; font-size: 11px; font-weight: bold; line-height: 1.5; text-align: center; white-space: nowrap;"><span leaf="">点赞</span></td>
-    <td style="background-color: #f3efff; color: #6d4fd1; border: none; border-radius: 20px; padding-top: 4px; padding-right: 14px; padding-bottom: 4px; padding-left: 14px; font-size: 11px; font-weight: bold; line-height: 1.5; text-align: center; white-space: nowrap;"><span leaf="">转发</span></td>
-    <td style="background-color: #f3efff; color: #6d4fd1; border: none; border-radius: 20px; padding-top: 4px; padding-right: 14px; padding-bottom: 4px; padding-left: 14px; font-size: 11px; font-weight: bold; line-height: 1.5; text-align: center; white-space: nowrap;"><span leaf="">推荐</span></td>
+    <td style="background-color: #1e1e2e; border: none; border-width: 1px; border-style: solid; border-color: #34344c; border-radius: 8px; padding-top: 22px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 16px; font-size: 13px; font-weight: bold; color: #e2e8f0; line-height: 1.75; letter-spacing: 0.01em; text-align: center;"><span leaf="">{{互动引导语}}</span></p>
+      <table border="0" cellpadding="0" cellspacing="0" style="margin-top: 0; margin-bottom: 14px; margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 14px;">
+        <tr>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: #161622; border: none; border-width: 1px; border-style: solid; border-color: #3a3a55; border-radius: 12px; font-size: 17px; color: #a78bfa; text-align: center; line-height: 40px; font-family: 'PingFang SC','Microsoft YaHei',sans-serif;"><span leaf="">♥</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: #a9b0c3; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">点赞</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: #161622; border: none; border-width: 1px; border-style: solid; border-color: #3a3a55; border-radius: 12px; font-size: 17px; color: #a78bfa; text-align: center; line-height: 40px; font-family: 'PingFang SC','Microsoft YaHei',sans-serif;"><span leaf="">↗</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: #a9b0c3; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">转发</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: #a78bfa; border: none; border-width: 1px; border-style: solid; border-color: #a78bfa; border-radius: 12px; font-size: 17px; color: #1e1e2e; text-align: center; line-height: 40px; font-family: 'PingFang SC','Microsoft YaHei',sans-serif;"><span leaf="">★</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: #a78bfa; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">推荐</span></p>
+          </td>
+        </tr>
+      </table>
+      <p style="margin: 0; font-size: 9px; color: #6b7280; letter-spacing: 0.22em; line-height: 1.5; text-align: center; font-family: 'Courier New',Courier,monospace;"><span leaf="">THANKS FOR READING</span></p>
+    </td>
   </tr>
 </table>
 ```

@@ -68,22 +68,46 @@
 </table>
 ```
 
-### 2.4 目录卡（本文看点，章节 ≥ 3 时可选）
+### 2.4 目录卡（横向滑动卡片条，章节 ≥ 3 时可选）
 
 ```html
-<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px; border-collapse: separate; border-spacing: 0; border-radius: {{RADIUS}};">
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 20px;">
   <tr>
-    <td style="background-color: {{SURFACE}}; border: none; border-left-width: 3px; border-left-style: solid; border-left-color: {{PRIMARY}}; border-radius: {{RADIUS}}; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px;">
-      <p style="margin: 0; margin-bottom: 8px; font-size: 13px; font-weight: bold; color: {{PRIMARY_DARK}}; letter-spacing: 0.1em; line-height: 1.6;"><span leaf="">本文看点</span></p>
-      <p style="margin: 0; margin-bottom: 4px; font-size: 14px; line-height: 1.8; color: {{TEXT}}; text-align: left;"><span leaf="">01　第三章原标题（原样照抄）</span></p>
-      <p style="margin: 0; margin-bottom: 4px; font-size: 14px; line-height: 1.8; color: {{TEXT}}; text-align: left;"><span leaf="">02　第七章原标题（原样照抄）</span></p>
-      <p style="margin: 0; font-size: 14px; line-height: 1.8; color: {{TEXT}}; text-align: left;"><span leaf="">03　结语原标题（原样照抄）</span></p>
+    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 10px; padding-left: 2px; text-align: left;">
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+        <tr>
+          <td style="width: 3px; background-color: {{PRIMARY}}; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+          <td style="border: none; padding-left: 8px; font-size: 13px; font-weight: bold; color: {{TITLE}}; letter-spacing: 0.1em; line-height: 1.5; text-align: left;"><span leaf="">目录</span><span style="color: {{MUTED}}; font-weight: normal; font-size: 10px; font-family: {{FONT_MONO}}; letter-spacing: 0.12em;"><span leaf="">　CONTENTS</span></span></td>
+          <td style="border: none; font-size: 10px; font-weight: bold; color: {{PRIMARY}}; letter-spacing: 0.04em; line-height: 1.5; text-align: right;"><span leaf="">左右滑动 →</span></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 4px; padding-left: 0; text-align: left;">
+      <section style="overflow-x: scroll; white-space: nowrap; padding-top: 2px; padding-right: 0; padding-bottom: 8px; padding-left: 2px; text-align: left;">
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: {{PRIMARY}}; border: none; border-radius: {{RADIUS}}; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #ffffff; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 01</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: #ffffff; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{{{第一章短标题}}}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{PRIMARY_SOFT}}; line-height: 1.5; text-align: left;"><span leaf="">{{{{关键词小标}}}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 02</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: {{TITLE}}; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{{{第二章短标题}}}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{{{关键词小标}}}}</span></p>
+      </section>
+      <section style="display: inline-block; white-space: normal; vertical-align: top; width: 110px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 12px; padding-right: 10px; padding-bottom: 11px; padding-left: 11px; margin-right: 6px; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 03</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 14px; font-weight: bold; color: {{TITLE}}; line-height: 1.42; letter-spacing: 0.01em; text-align: left;"><span leaf="">{{{{第三章短标题}}}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{{{关键词小标}}}}</span></p>
+      </section>
+      </section>
     </td>
   </tr>
 </table>
 ```
 
-> 只挑 3 个最有信息量的章节，标题一个字不改、顺序与正文一致；章节不足 3 个不生成。放在标题/导语之后、正文之前。
+> 卡片数量 = 章节数（示例 3 张，最多 6 张，序号顺延），**首卡主色高亮**，其余白底描边 + 轻阴影。`strict` 档删掉关键词小标那一行、卡片标题保持完整原标题；`light/bold` 档可把长原标题拆成「短标题 + 小标」（如「换个思路」+「先搬家 · 再清空」）。放在封面与开头引言之后、前言正文之前；章节少于 3 个不做。
 
 ---
 
@@ -149,7 +173,7 @@
 <span style="border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: {{PRIMARY}};"><span leaf="">关键词句</span></span>
 ```
 
-> 行内标签的上下 `padding` 在微信里不可靠，别用 `padding-top/bottom` 做底纹高度；底纹只做左右留白即可。不要在 `<span>` 上写 `display: inline-block`。
+> 行内标签的上下 `padding` 在微信里不可靠，别用 `padding-top/bottom` 做底纹高度；底纹只做左右留白即可。行内标签要做成块状请改用 `<section>` 或 table 单元格，而不是给 `<span>` 加 `display: inline-block`。
 >
 > **标记克制规则**：关键词下划线（上一条第三种）每段最多 1 处，宁可空着也别硬划；带下划线的段落不超过总段落的 75%；主色加粗锚点全篇 ≤ 5 处；术语首次出现用纯色主色（`{{PRIMARY_DARK}}`，不加粗不划线），重复出现不再标。
 
@@ -480,6 +504,49 @@
 > - 用户给了署名/简介就替换 `{{作者名}}`、`{{一句话简介}}`；没给就保留占位，并在交付时提醒替换。
 > - 原文末尾已经有作者签名、互动引导的，把原文那段**并入**这一张卡，不再另写一段。
 > - 全文只出现一次，放在参考资料之后、文章最末。
+
+### 11.3 文末互动三联卡（`light/bold` 档，放在签名卡之后）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 22px; margin-bottom: 4px; border-collapse: separate; border-spacing: 0; border-radius: {{RADIUS}};">
+  <tr>
+    <td style="background-color: {{SURFACE}}; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 22px; padding-right: 16px; padding-bottom: 16px; padding-left: 16px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 16px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.75; letter-spacing: 0.01em; text-align: center;"><span leaf="">{{互动引导语，一句话}}</span></p>
+      <table border="0" cellpadding="0" cellspacing="0" style="margin-top: 0; margin-bottom: 14px; margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 14px;">
+        <tr>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 12px; font-size: 17px; color: {{PRIMARY_DARK}}; text-align: center; line-height: 40px; font-family: {{FONT_BODY}};"><span leaf="">♥</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{MUTED}}; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">点赞</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 12px; font-size: 17px; color: {{PRIMARY_DARK}}; text-align: center; line-height: 40px; font-family: {{FONT_BODY}};"><span leaf="">↗</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{MUTED}}; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">转发</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 40px; height: 40px; background-color: {{PRIMARY}}; border: none; border-width: 1px; border-style: solid; border-color: {{PRIMARY}}; border-radius: 12px; font-size: 17px; color: #ffffff; text-align: center; line-height: 40px; font-family: {{FONT_BODY}};"><span leaf="">★</span></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{PRIMARY}}; line-height: 1.4; letter-spacing: 0.02em; text-align: center;"><span leaf="">推荐</span></p>
+          </td>
+        </tr>
+      </table>
+      <p style="margin: 0; font-size: 9px; color: {{MUTED}}; letter-spacing: 0.22em; line-height: 1.5; text-align: center; font-family: {{FONT_MONO}};"><span leaf="">THANKS FOR READING</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+> 引导语只能基于原文/用户提供（`light` 档写一句中性互动；`bold` 档可重写 CTA）；第三块「推荐」用主色高亮；`strict` 档不生成这张卡。图标用字符（♥ ↗ ★ 等），不要用内联 SVG。
 
 ---
 

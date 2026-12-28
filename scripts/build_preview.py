@@ -63,7 +63,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--style", default="自定义风格", help="风格名，显示在工具栏左侧")
     ap.add_argument("-o", "--out", help="输出文件路径（默认 ./{标题}.html）")
     ap.add_argument("--no-check", action="store_true", help="生成后不跑自检")
-    ap.add_argument("--allow-warnings", action="store_true", help="有 WARN 时也返回 0（默认要求 0 ERROR 0 WARN）")
+    ap.add_argument("--strict", action="store_true", help="有 WARN 也返回非 0（默认只要求 0 ERROR，WARN 作为提醒输出）")
     args = ap.parse_args(argv)
 
     try:
@@ -93,7 +93,7 @@ def main(argv: list[str] | None = None) -> int:
     if not args.no_check:
         print("自检:")
         report = audit_html(page)
-        code = summarize(report, strict=not args.allow_warnings)
+        code = summarize(report, strict=args.strict)
         if code != 0:
             print("提示: 文件已写出，但自检未通过，请修复正文片段后重新构建。")
         return code
