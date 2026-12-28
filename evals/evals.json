@@ -6,10 +6,11 @@
     {
       "id": 1,
       "prompt": "将一篇关于'AI时代普通人的机会'的文章（含3个真实案例+结论）排版为科技感的微信公众号 HTML，要求案例用卡片分开，结论高亮，所有样式内联。",
-      "expected_output": "生成带预览外壳的完整 HTML；内容层为白底 + 深色强调卡片的暗夜极客风：标题 + 装饰、开头段落带 1 处克制的关键词下划线、三个案例各一张卡片、结论用深色卡片 + 紫色大字突出、文末签名区（占位符）；所有文字包 <span leaf=\"\">，check_article.py --strict 0 错误 0 警告。",
+      "expected_output": "生成带预览外壳的完整 HTML；暗夜极客规范包：终端窗口封面卡、目录卡、编号章节标题、3 张带序号的案例卡、深色金句卡、终端输出要点卡、装饰分割线、深色签名卡；开头段落带克制的关键词下划线；所有文字包 <span leaf=\"\">，check_article.py --strict 0 错误 0 警告。",
       "files": ["examples/eval-1-tech.html"],
       "assertions": [
         "交付物是带网页/手机切换与复制按钮的完整预览 HTML，正文位于 id=\"article-content\" 元素内",
+        "使用了风格包「丰富组件」中的封面标题卡、目录卡、金句卡、签名卡等至少 4 类展开组件，而非只有段落与通用卡片",
         "内容层是纯片段，不含 <!DOCTYPE>、<html>、<head>、<body>、<style>、<script>、<div>",
         "scripts/check_article.py --strict 返回 0 个错误、0 个警告",
         "每一个含中文/英文/数字的文本节点都被带 leaf 属性的元素包住（含 strong、带样式 span 内文字）",
@@ -24,7 +25,7 @@
     {
       "id": 2,
       "prompt": "将一篇关于父子关系的温情散文排版为温暖风格的微信公众号 HTML，要求暖色系、大行距、诗意引用块风格。",
-      "expected_output": "生成带预览外壳的完整 HTML；内容层为温情故事风（暖橙 #e8845a / 米白 #fdf8f2）：居中衬线标题、首行缩进正文（行距 2.0）、圆角暖色引用卡、一处关键词下划线 + 一处主色加粗、符号分割线与签名区；check_article.py --strict 通过。",
+      "expected_output": "生成带预览外壳的完整 HTML；温情故事规范包：暖色封面卡、目录卡、居中衬线编号章节标题、首行缩进正文（行距 2.0）、圆角暖色金句卡、关键词下划线 + 锚点加粗、符号分割线、暖色签名卡；check_article.py --strict 通过。",
       "files": ["examples/eval-2-warmth.html"],
       "assertions": [
         "交付物是完整预览 HTML，内容层为纯片段，scripts/check_article.py --strict 返回 0",
@@ -39,7 +40,7 @@
     {
       "id": 3,
       "prompt": "将一篇课程推广文（含课程亮点列表、价格、报名方式）排版为营销风格微信公众号 HTML，要求视觉冲击力强、重点突出。",
-      "expected_output": "生成带预览外壳的完整 HTML；内容层为营销推广风：红底圆角 Banner（白字主副标题）、三条编号卖点卡（红底序号 + 浅橙内容）、浅红价格区含 <del> 原价与 30px 红色现价、红色胶囊行动按钮、签名区；check_article.py --strict 通过。",
+      "expected_output": "生成带预览外壳的完整 HTML；营销推广规范包：红色封面 Banner（含暖黄标签、主副标题、橙色底条）、目录卡、编号章节标题、3 张编号卖点卡、步骤卡、优惠券式要点卡、价格区（<del> 原价 + 34px 红色现价）、红色胶囊按钮、金句卡、签名卡；check_article.py --strict 通过。",
       "files": ["examples/eval-3-promo.html"],
       "assertions": [
         "交付物是完整预览 HTML，内容层为纯片段，scripts/check_article.py --strict 返回 0",

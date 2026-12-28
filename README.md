@@ -2,8 +2,8 @@
 
 把 Markdown、纯文本、Word（.docx）、HTML 或 PDF 稿件，排成可以直接粘贴进微信公众号编辑器的精美 HTML。
 
-- **10 套风格规范包**：每套都有令牌、标志组件、完整文章骨架、文章类型配方表、Markdown → 组件映射表，外加可直接打开的样张。
-- **自动编排**：章节自动编号（结语用 `∞`，国风用 `壹贰叁`）、导语/引言卡、目录卡、**克制的关键词下划线**（每段最多 1 处、标记段落 ≤75%、锚点加粗 ≤5 处）、长段拆短、中文标点规范化、外链脚注、文末签名区。
+- **10 套风格规范包**：每套都有令牌、行内标记、2 个标志组件 + **7 类展开即用的风格专属组件**（封面标题卡、目录卡、金句卡、要点卡、编号步骤卡、装饰分割线、文末签名卡），以及完整文章骨架、文章类型配方表、Markdown → 组件映射表和可直接打开的样张。
+- **自动编排**：章节自动编号（结语用 `∞`，国风用 `壹贰叁`）、导语/引言卡、目录卡、**克制的关键词下划线**（每段最多 1 处、标记段落 ≤75%、锚点加粗 ≤5 处）、长段拆短、中文标点规范化、外链脚注、文末签名区，并有「丰富度基线」保证每篇至少用上 2–4 类风格专属组件。
 - **输入归一化**：`scripts/ingest.py` 把 `.docx` / `.html` / `.txt` / `.doc` / `.pdf` 转成 Markdown 草稿（docx 零依赖解析，图片自动解包）。
 - **严格校验**：`scripts/check_article.py` 检查微信平台兼容项（`<span leaf="">` 包裹、禁用标签/属性/样式、`a href`、表格属性、圆角、固定宽度、对齐、底色、渐变、标点、下划线密度等），`--strict` 要求 0 错误 0 警告。
 - **本地预览页**：生成的 `{标题}.html` 带「网页 / 手机」切换和「复制到公众号」按钮；复制时本地图片自动换成等比占位图，工具栏不会进入剪贴板。
@@ -53,7 +53,8 @@ python3 scripts/build_preview.py "文章标题.content.html" \
 python3 scripts/check_article.py "文章标题.html" --strict
 python3 scripts/check_article.py "片段.html" --fragment
 
-# 4. 维护技能资产时体检全部风格包 / 组件 / 样张 / 示例
+# 4. 维护技能资产时体检全部风格包 / 组件 / 样张 / 示例，并校验风格包完备度
+#    （每套必备 7 个章节 + 9 个展开 HTML 组件，缺一个都算 ERROR）
 python3 scripts/lint_assets.py --strict
 ```
 
@@ -74,17 +75,18 @@ python3 scripts/lint_assets.py --strict
 - 最外层无底色、顶层未显式 `text-align`、文字使用渐变底
 - 关键词下划线超过上限（划线数 > 段落数或标记段落 > 75%）、`<strong>` 锚点 > 5 处
 - `<strong>` 上写了 `font-size`/`border-bottom`、`display:inline-block`、`overflow:hidden`、`box-shadow`、`z-index`/动画/`transition`/`transform`/`calc`、伪类伪元素
+- 字体不在系统字体白名单内、标签未闭合/嵌套有误、多余的闭合标签、正文里残留模板占位符（签名区的 `{{作者名}}`/`{{一句话简介}}` 允许保留）
 - 图片未写 `max-width` 或写了 `width:100%`、固定宽度 ≥150px 未配 `max-width`
 
 **不做的事**：校验器不判断"是否改写原文"——这条靠流程约束（`SKILL.md` 第一节）；`evals.json` 里有关联断言。
 
 ## 示例
 
-四份通过 `lint_assets.py --strict` 的成品示例（点击可在浏览器预览外壳里查看）：
+四份通过 `lint_assets.py --strict` 的成品示例（都已改用新的封面/目录/金句/要点/步骤/分割/签名展开组件，点击可在浏览器预览外壳里查看）：
 
-- [案例一：暗夜极客风（白底 + 深色卡片、章节编号、外链/签名完整流程）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-1-tech.html)
-- [案例二：温情故事风（暖色、大行距、柔和引用卡、长段拆短）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-2-warmth.html)
-- [案例三：营销推广风（红色 Banner、卖点卡、价格区、行动按钮）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-3-promo.html)
+- [案例一：暗夜极客风（终端封面、目录、深色案例卡/金句卡/输出卡、章节编号、签名卡）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-1-tech.html)
+- [案例二：温情故事风（暖色封面卡、目录、大行距、圆角引用卡、拆段、签名卡）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-2-warmth.html)
+- [案例三：营销推广风（红色封面 Banner、目录、卖点卡、步骤卡、价格区、优惠券、行动按钮、签名卡）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-3-promo.html)
 - [案例四：知识干货风 + 品牌色 #1677ff（长文编号章节、目录卡、步骤卡、代码块、外链脚注、签名区）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-4-guide.html)
 
 > 页面由 GitHub 的 HTML 渲染服务加载，首次打开可能需要等待 1–3 秒。

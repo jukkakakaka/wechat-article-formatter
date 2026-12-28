@@ -92,6 +92,16 @@ QUOTE_RE = re.compile(r"[\"']")
 DASHED_FOURSIDE_RE = re.compile(r"(?:^|;)\s*border\s*:\s*[^;]*dashed", re.I)
 MAX_FIXED_WIDTH = 350  # 块级固定像素宽上限
 WARN_WIDTH = 150       # 超过该宽度且没有 max-width 时提醒
+ALLOWED_FONTS = {
+    "pingfang sc", "hiragino sans gb", "microsoft yahei", "songti sc", "stsong",
+    "simsun", "courier new", "courier", "consolas", "menlo", "monaco", "sf mono",
+    "georgia", "times new roman", "arial", "helvetica", "-apple-system",
+    "blinkmacsystemfont", "sans-serif", "serif", "monospace", "system-ui",
+    "inherit", "initial", "revert",
+}
+PLACEHOLDER_RE = re.compile(r"\{\{([^{}]{1,40})\}\}")
+ALLOWED_PLACEHOLDERS = {"作者名", "一句话简介"}
+
 MAX_ANCHORS = 5
 MAX_MARK_RATIO = 0.75  # 有下划线标记的段落占比上限
 
@@ -309,6 +319,9 @@ class Checker(HTMLParser):
     def pop_to(self, tag: str) -> None:
         for i in range(len(self.stack) - 1, -1, -1):
             if self.stack[i][0] == tag:
+                if i != len(self.stack) - 1:
+                    dangling = "、".join(f"<{t}>" for t, *_ in self.stack[i + 1:])
+                    self.add("WARN", f"标签嵌套有误：</{tag}> 之前缺少 {dangling} 的闭合标签")
                 while len(self.stack) > i:
                     t, leaf, code, _, _ = self.stack.pop()
                     if leaf:
@@ -319,7 +332,8 @@ class Checker(HTMLParser):
                     if t == "p" and self.open_paragraphs:
                         self.open_paragraphs.pop()
                 self.gradient_active = self.stack[-1][4] if self.stack else False
-                break
+                return
+        self.add("WARN", f"多余的闭合标签 </{tag}>，没有找到对应的起始标签")
 
     def inherited_alignment(self) -> str:
         for _, _, _, align, _ in reversed(self.stack):
@@ -463,6 +477,23 @@ class Checker(HTMLParser):
                 self.add("ERROR", f"<{tag}> 固定宽度 width:{m.group(1)}px 超过 {MAX_FIXED_WIDTH}px，改用百分比或 max-width")
             elif px >= WARN_WIDTH and not HAS_MAX_WIDTH.search(style_low):
                 self.add("WARN", f"<{tag}> 固定宽度 width:{m.group(1)}px（≥{WARN_WIDTH}px）未配 max-width，手机端可能溢出")
+        # 字体：只允许系统字体栈，避免外链/不存在字体被静默替换
+        for fam in self._font_families(style_norm):
+            if fam not in ALLOWED_FONTS and "{{" not in fam:
+                self.add("WARN", f"font-family 里的「{fam}」不在系统字体白名单内，公众号里会回退成默认字体；请改用 FONT_SANS / FONT_SERIF / FONT_MONO 字体栈")
+
+    @staticmethod
+    def _font_families(style: str) -> list[str]:
+        out: list[str] = []
+        for key, val in split_declarations(style):
+            if key != "font-family":
+                continue
+            for part in val.split(","):
+                fam = part.strip().strip("\"\'").strip()
+                fam = re.sub(r"\s+", " ", fam).lower()
+                if fam:
+                    out.append(fam)
+        return out
 
     def check_table(self, ad, style_low):
         missing = []
@@ -567,6 +598,9 @@ class Checker(HTMLParser):
         if self.anchor_count > MAX_ANCHORS:
             self.add("WARN", f"锚点强调（<strong> 等）共 {self.anchor_count} 处，超过 {MAX_ANCHORS} 处上限；请收敛到 3–5 处")
 
+        if self.stack:
+            left = "、".join(f"<{t}>" for t, *_ in self.stack[:6])
+            self.add("WARN", f"有 {len(self.stack)} 个标签没有闭合：{left}" + ("…" if len(self.stack) > 6 else ""))
         if not self.visible and not self.allow_empty:
             self.add("ERROR", "内容层为空：没有可发布的文字或图片")
 
@@ -600,7 +634,13 @@ def audit_html(raw: str, *, fragment: bool = False, allow_empty: bool = False) -
     checker = Checker(offset, fragment, allow_empty)
     checker.feed(content)
     checker.close()
-    return checker.finish()
+    report = checker.finish()
+    if not fragment:
+        left = sorted({m.group(1).strip() for m in PLACEHOLDER_RE.finditer(content)} - ALLOWED_PLACEHOLDERS)
+        if left:
+            hint = "；".join("{{" + x + "}}" for x in left[:6])
+            report.issues.append(Issue("WARN", 0, f"还有模板占位符未替换：{hint}（签名区的 {{{{作者名}}}}/{{{{一句话简介}}}} 可保留）"))
+    return report
 
 
 def summarize(report: Report, *, strict: bool = False, show_stats: bool = True) -> int:

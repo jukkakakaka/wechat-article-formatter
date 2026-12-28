@@ -58,6 +58,155 @@ FONT_MONO      FONT_MONO（序号、价格小标）
 </table>
 ```
 
+## 丰富组件（展开即用）
+
+> 下面组件已按本风格令牌展开成真实色值，可直接取用；`{{占位}}` 换成原文文字，用不上的行/块整行删掉。装配时**优先用本包展开组件**，`components.md` 里的通用组件作为补充与兜底。骨架中的标题区、目录卡、标题上方装饰、金句、要点卡、步骤、分割线、签名区都可替换为以下版本。
+
+> 新增辅助色：`ACCENT #ff8a00`（活力橙）、`ACCENT2 #ffd166`（暖黄，标签/色条专用）
+
+### A. 封面标题卡
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px; border-collapse: separate; border-spacing: 0; border-radius: 10px;">
+  <tr>
+    <td style="background-color: #e60012; border: none; border-radius: 10px 10px 0 0; padding-top: 16px; padding-right: 18px; padding-bottom: 4px; padding-left: 18px; text-align: center;">
+      <table border="0" cellpadding="0" cellspacing="0" style="margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto;">
+        <tr>
+          <td style="background-color: #ffd166; color: #7a1a09; border: none; border-radius: 20px; padding-top: 4px; padding-right: 14px; padding-bottom: 4px; padding-left: 14px; font-size: 12px; font-weight: bold; letter-spacing: 0.06em; line-height: 1.5;"><span leaf="">{{限时活动标签}}</span></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td style="background-color: #e60012; border: none; padding-top: 8px; padding-right: 18px; padding-bottom: 24px; padding-left: 18px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 10px; font-size: 27px; font-weight: bold; color: #ffffff; line-height: 1.35; letter-spacing: 0.03em; text-align: center;"><span leaf="">{{活动主标题}}</span></p>
+      <p style="margin: 0; font-size: 15px; line-height: 1.6; color: #ffe3e0; text-align: center;"><span leaf="">{{副标题：核心利益点一句话}}</span></p>
+    </td>
+  </tr>
+  <tr>
+    <td style="height: 6px; background-color: #ff8a00; border: none; border-radius: 0 0 10px 10px; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+  </tr>
+</table>
+```
+
+### B. 目录卡（章节 ≥ 3 时使用，标题照抄原标题 + 编号）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
+  <tr>
+    <td style="background-color: #fff6f3; border: none; border-radius: 8px; padding-top: 14px; padding-right: 16px; padding-bottom: 12px; padding-left: 16px; text-align: left;">
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-bottom: 8px;">
+        <tr>
+          <td style="border: none; font-size: 12px; font-weight: bold; letter-spacing: 0.16em; color: #b3000e; line-height: 1.6; text-align: left;"><span leaf="">本文看点</span></td>
+          <td style="border: none; font-size: 11px; color: #7a6f6f; font-family: 'Courier New',Courier,monospace; letter-spacing: 0.08em; line-height: 1.6; text-align: right;"><span leaf="">CONTENTS</span></td>
+        </tr>
+      </table>
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+        <tr>
+          <td style="width: 30px; border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 13px; font-weight: bold; color: #e60012; font-family: 'Courier New',Courier,monospace; line-height: 1.6; text-align: left;"><span leaf="">01</span></td>
+          <td style="border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 1.7; color: #333333; text-align: left;"><span leaf="">{{章节原标题一}}</span></td>
+        </tr>
+        <tr>
+          <td style="width: 30px; border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 13px; font-weight: bold; color: #e60012; font-family: 'Courier New',Courier,monospace; line-height: 1.6; text-align: left;"><span leaf="">02</span></td>
+          <td style="border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 1.7; color: #333333; text-align: left;"><span leaf="">{{章节原标题二}}</span></td>
+        </tr>
+        <tr>
+          <td style="width: 30px; border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 13px; font-weight: bold; color: #e60012; font-family: 'Courier New',Courier,monospace; line-height: 1.6; text-align: left;"><span leaf="">03</span></td>
+          <td style="border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #ffd4d0; padding-top: 8px; padding-bottom: 8px; font-size: 14px; line-height: 1.7; color: #333333; text-align: left;"><span leaf="">{{章节原标题三}}</span></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+```
+
+### C. 金句 / 引用卡
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 18px; margin-bottom: 18px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
+  <tr>
+    <td style="background-color: #fff0f0; border: none; border-width: 1px; border-style: solid; border-color: #ffd4d0; border-left-width: 5px; border-left-style: solid; border-left-color: #e60012; border-radius: 8px; padding-top: 16px; padding-right: 18px; padding-bottom: 16px; padding-left: 18px; text-align: left;">
+      <p style="margin: 0; margin-bottom: 6px; font-size: 30px; line-height: 1; color: #e60012; text-align: left; font-family: 'PingFang SC','Microsoft YaHei',sans-serif;"><span leaf="">“</span></p>
+      <p style="margin: 0; margin-bottom: 8px; font-size: 16px; font-weight: bold; color: #1f1f1f; line-height: 1.8; text-align: left;"><span leaf="">{{金句 / 学员原话}}</span></p>
+      <p style="margin: 0; font-size: 12px; color: #7a6f6f; text-align: right;"><span leaf="">—— {{学员 / 学员身份}}</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+### D. 要点 / 小贴士卡
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 16px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
+  <tr>
+    <td style="background-color: #fff0f0; border: none; border-width: 1px; border-style: dashed; border-color: #ff8a00; border-radius: 8px; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 4px; font-size: 12px; font-weight: bold; color: #b3000e; letter-spacing: 0.1em; line-height: 1.5; text-align: center;"><span leaf="">限时福利</span></p>
+      <p style="margin: 0; font-size: 16px; font-weight: bold; color: #e60012; line-height: 1.6; text-align: center;"><span leaf="">{{亮点 / 优惠成一句话}}</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+### E. 编号步骤卡（示例含两步，按需增减行，序号顺延）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 16px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
+  <tr>
+    <td style="background-color: #fff6f3; border: none; border-radius: 8px; padding-top: 4px; padding-right: 16px; padding-bottom: 4px; padding-left: 16px; text-align: left;">
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+        <tr>
+          <td style="width: 38px; border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #ffd4d0; padding-top: 12px; padding-right: 0; padding-bottom: 12px; padding-left: 0; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 26px; height: 26px; background-color: #e60012; color: #ffffff; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; text-align: center; line-height: 26px; font-family: 'Courier New',Courier,monospace;"><span leaf="">01</span></td>
+              </tr>
+            </table>
+          </td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #ffd4d0; padding-top: 13px; padding-right: 0; padding-bottom: 13px; padding-left: 10px; font-size: 15px; line-height: 1.75; color: #333333; text-align: left;"><span leaf="">{第一步原文}</span></td>
+        </tr>
+        <tr>
+          <td style="width: 38px; border: none; padding-top: 12px; padding-right: 0; padding-bottom: 12px; padding-left: 0; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 26px; height: 26px; background-color: #e60012; color: #ffffff; border: none; border-radius: 4px; font-size: 12px; font-weight: bold; text-align: center; line-height: 26px; font-family: 'Courier New',Courier,monospace;"><span leaf="">02</span></td>
+              </tr>
+            </table>
+          </td>
+          <td style="border: none; padding-top: 13px; padding-right: 0; padding-bottom: 13px; padding-left: 10px; font-size: 15px; line-height: 1.75; color: #333333; text-align: left;"><span leaf="">{第二步原文}</span></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+```
+
+### F. 装饰分割线
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 26px; margin-bottom: 26px;">
+  <tr>
+    <td style="width: 42%; height: 1px; background-color: #ffd4d0; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+    <td style="width: 16%; border: none; text-align: center; font-size: 11px; line-height: 1.2; color: #e60012; letter-spacing: 0.12em;"><span leaf="">◆ ◆ ◆</span></td>
+    <td style="width: 42%; height: 1px; background-color: #ffd4d0; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+  </tr>
+</table>
+```
+
+### G. 文末签名卡
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 24px; border-collapse: separate; border-spacing: 0; border-radius: 8px;">
+  <tr>
+    <td style="background-color: #fff0f0; border: none; border-width: 1px; border-style: solid; border-color: #ffd4d0; border-top-width: 3px; border-top-style: solid; border-top-color: #e60012; border-radius: 8px; padding-top: 16px; padding-right: 18px; padding-bottom: 16px; padding-left: 18px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 6px; font-size: 14px; font-weight: bold; color: #1f1f1f; line-height: 1.7; text-align: center;"><span leaf="">我是 {{作者名}}，{{一句话简介}}。</span></p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.8; color: #7a6f6f; text-align: center;"><span leaf="">觉得这篇有用的话，欢迎点赞、转发、推荐，下篇见。</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+---
+
 ## 完整文章骨架
 
 1. 顶部 Banner 卡 5.1 变体（红底圆角，主标题 25px 白色特粗 + 副标题 14px 白字）
