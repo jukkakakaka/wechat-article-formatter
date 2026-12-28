@@ -88,7 +88,7 @@ python3 scripts/lint_assets.py --strict
 
 ## 示例
 
-四份通过 `lint_assets.py --strict` 的成品示例（都已改用新的封面/目录/金句/要点/步骤/分割/签名展开组件，点击可在浏览器预览外壳里查看）：
+四份通过 `lint_assets.py --strict` 的成品示例（展示封面、章节、卡片、表格、代码块、脚注、签名区的完整流程；目录与文末三联卡的最新写法以 `references/styles/*.md` 和 `references/components.md` 为准）：
 
 - [案例一：暗夜极客风（终端封面、目录、深色案例卡/金句卡/输出卡、章节编号、签名卡）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-1-tech.html)
 - [案例二：温情故事风（暖色封面卡、目录、大行距、圆角引用卡、拆段、签名卡）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-2-warmth.html)

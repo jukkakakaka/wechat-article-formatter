@@ -47,7 +47,7 @@
 | `z-index`、`transition`、`animation` | 基本无效 | 不要靠它们表达层级或动效 |
 | 伪类/伪元素 `:hover`、`::before` 等 | 不支持 | 直接写内容或删掉 |
 | `div` / `figure` / `figcaption` | 微信会改写成 `section` / `p` | 直接用 `section`、`p` |
-| 内联 `svg` | 可能被编辑器清掉 | 图标优先用字符（♥ ↗ ★）或 emoji，并配文字标签 |
+| 内联 `svg` | 部分版本可能被清掉 | 可用 20px 线描 SVG 做图标，**必须配文字标签兜底**（三联网格卡就是这样做的） |
 | 固定宽度 150–350px | 没配 `max-width` 在窄屏可能溢出 | 加 `max-width: 100%` |
 | 下划线太多 / 锚点加粗太多 | 全篇到处都是重点等于没有重点 | 每段 ≤1 处下划线、标记段落 ≤75%、锚点加粗 ≤5 处 |
 | 中文语境半角标点、英文直引号 | 排版不统一，也是高频返工点 | 按 `SKILL.md` 标点规范化处理 |
@@ -153,7 +153,8 @@
 | `<style>` / `<script>` / class / id | ERROR | 被剥离 | 内联样式 + 基础标签 |
 | `display:grid` / `inline-grid` | ERROR | 布局失效 | `table` 或 `flex` |
 | `background-clip:text` / 文字透明填充 | ERROR | 文字看不见 | 纯色文字 + 纯色/渐变卡片底 |
-| `div` / `figure` / 内联 `svg` | WARN | 被改写或被清掉 | `section` / 字符图标 |
+| `div` / `figure` | WARN | 被改写成 section/p | 直接写 `section` / `p` |
+| 内联 `svg` | NOTE（不拦） | 个别版本被清掉 | 配文字标签兜底 |
 | `position` / `float` | ERROR | 被移除或错位 | 正常流 + table |
 | `overflow:hidden` | WARN | 可能被剥离 | 不用它裁文字/图片 |
 | `white-space:pre` / `pre-wrap` | ERROR | 源码缩进变巨大空白 | 代码逐行写 `<p>` + 全角空格缩进 |
