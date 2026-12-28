@@ -37,7 +37,7 @@
 | `word-break: break-all` | 长网址、长代码行防溢出 |
 | `opacity` | 次要信息可用，不建议低于 0.6 |
 | `linear-gradient(...)` | 渐变背景可用（封面、装饰条、色块）；不要用 `background-clip: text` 做文字渐变 |
-| `box-shadow`、`overflow-x: scroll`、`transform` | `box-shadow` 做卡片浮层、`overflow-x: scroll` 做横向滑动卡片条（配“左右滑动”提示）、轻微 `transform` 装饰，现代微信都可渲染 |
+| `box-shadow`、`overflow-x: scroll`、`transform` | `box-shadow` 做卡片浮层（本库卡片已用）、`overflow-x: scroll` 做横向滑动条（务必放在 `<section>` 等块级容器里，别放进 `<td>`，否则 `nowrap` 会把整张表撑宽、撑破手机预览）、轻微 `transform` 装饰 |
 
 ### 慎用（校验器会报 WARN）
 
