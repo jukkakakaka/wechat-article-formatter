@@ -9,7 +9,7 @@
   - references/styles/*.html     按完整正文片段校验
   - examples/*.html              按预览成品校验（只看 #article-content 内容层）
   - references/**/*.md 里的 ```html 代码块   按组件片段校验
-  - references/styles/*.md       额外检查“风格包完备度”：必备章节是否齐全、展开组件是否 ≥ 9 个
+  - references/styles/*.md       额外检查“风格包完备度”：必备章节是否齐全、10 类展开组件是否齐（含 A–J）
 
 退出码: 0 全部通过；1 有 ERROR（--strict 下有 WARN 也算失败）。
 """
@@ -49,6 +49,7 @@ REQUIRED_SECTIONS = [
 REQUIRED_COMPONENTS = [
     "### A. 封面标题卡", "### B. 目录卡", "### C. 金句 / 引用卡", "### D. 要点 / 小贴士卡",
     "### E. 编号步骤卡", "### F. 装饰分割线", "### G. 文末签名卡",
+    "### H. 章节标题·进阶版", "### I. 高亮子标题", "### J. 互动三联胶囊",
 ]
 
 
@@ -63,8 +64,8 @@ def check_style_pack_completeness(root: Path) -> list[str]:
         for comp in REQUIRED_COMPONENTS:
             if comp not in text:
                 problems.append(f"{name}: 缺少展开组件「{comp}」")
-        if len(HTML_FENCE_RE.findall(text)) < 9:
-            problems.append(f"{name}: 展开的 html 组件不足 9 个（当前 {len(HTML_FENCE_RE.findall(text))} 个）")
+        if len(HTML_FENCE_RE.findall(text)) < 12:
+            problems.append(f"{name}: 展开的 html 组件不足 12 个（当前 {len(HTML_FENCE_RE.findall(text))} 个）")
     return problems
 
 
@@ -108,7 +109,7 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  [ERROR] {problem}")
         total_err += len(pack_problems)
     else:
-        print("风格包完备度检查：10 套风格 × 7 类展开组件 + 必备章节 全部齐备")
+        print("风格包完备度检查：10 套风格 × 10 类展开组件（A–J）+ 必备章节 全部齐备")
 
     if total_err:
         print("未通过：请先修复 ERROR。")
