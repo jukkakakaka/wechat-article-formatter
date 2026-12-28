@@ -16,9 +16,10 @@
          white-space:pre、background-clip:text、<a href>、属性引号转义、
          文本未用 <span leaf=""> 包裹、表格属性与单元格边框、圆角表格缺 separate、
          固定宽度超限、空内容、结构错误
-  WARN   兼容性提醒与编辑建议：div/figure 会被改写、SVG 可能被清、overflow:hidden、
+  WARN   兼容性提醒与编辑建议：div/figure 会被改写、overflow:hidden、
          z-index/动画/伪元素无效、中文半角标点、顶层对齐/底色不完整、
          关键词划线过多、锚点加粗过多、字体不在系统字体白名单、图片样式建议等
+  NOTE   仅作提示、不影响通过：内联 SVG 可能被部分编辑器版本清掉等
 
 注：flex、inline-block、box-shadow、线性渐变背景、overflow-x 横向滚动都按"可用"处理，
 不再报错或警告（微信现代版本能正常渲染；只有 background-clip:text 文字裁切会被拦）。
@@ -372,7 +373,7 @@ class Checker(HTMLParser):
         if tag == "div":
             self.add("WARN", "<div> 会被微信改写成 section，建议直接写 section 或 p")
         if tag == "svg":
-            self.add("WARN", "内联 SVG 可能被公众号编辑器清掉，请保证旁边有文字/符号兜底，或改用字符图标")
+            self.add("NOTE", "内联 SVG 在部分编辑器版本里可能被清掉；已配文字标签的图标块不受影响")
 
         # SVG 内部引用
         for key in ("fill", "stroke", "filter", "clip-path", "mask", "style"):
@@ -631,6 +632,10 @@ class Report:
     def warnings(self) -> list[Issue]:
         return [i for i in self.issues if i.level == "WARN"]
 
+    @property
+    def notes(self) -> list[Issue]:
+        return [i for i in self.issues if i.level == "NOTE"]
+
 
 def audit_html(raw: str, *, fragment: bool = False, allow_empty: bool = False) -> Report:
     content, offset = extract_content(raw)
@@ -658,7 +663,8 @@ def summarize(report: Report, *, strict: bool = False, show_stats: bool = True) 
     for issue in sorted(report.issues, key=lambda i: (i.line, i.level)):
         where = f"第 {issue.line} 行: " if issue.line else ""
         print(f"  [{issue.level}] {where}{issue.message}")
-    print(f"结果: {len(errors)} 个错误，{len(warns)} 个警告")
+    notes = report.notes if hasattr(report, "notes") else []
+    print(f"结果: {len(errors)} 个错误，{len(warns)} 个警告" + (f"，{len(notes)} 条提示" if notes else ""))
     if errors:
         print("未通过：修复以上 ERROR 后重新检查。")
         return 1

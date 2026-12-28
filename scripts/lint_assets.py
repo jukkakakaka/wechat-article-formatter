@@ -87,8 +87,10 @@ def main(argv: list[str] | None = None) -> int:
     print(f"资产体检: {len(targets)} 个检查对象（{root}）\n")
     for name, html, fragment in targets:
         report = audit_html(html, fragment=fragment, allow_empty=fragment)
-        if not report.issues:
+        if not report.errors and not report.warnings:
             clean += 1
+            for note in report.notes:
+                print(f"  [NOTE] {name}: {note.message}")
             continue
         errs, warns = report.errors, report.warnings
         total_err += len(errs)

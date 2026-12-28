@@ -37,7 +37,7 @@
 | `word-break: break-all` | 长网址、长代码行防溢出 |
 | `opacity` | 次要信息可用，不建议低于 0.6 |
 | `linear-gradient(...)` | 渐变背景可用（封面、装饰条、色块）；不要用 `background-clip: text` 做文字渐变 |
-| `box-shadow`、`overflow-x: scroll`、`transform` | `box-shadow` 做卡片浮层（本库卡片已用）、`overflow-x: scroll` 做横向滑动条（务必放在 `<section>` 等块级容器里，别放进 `<td>`，否则 `nowrap` 会把整张表撑宽、撑破手机预览）、轻微 `transform` 装饰 |
+| `box-shadow`、`overflow-x: auto`、`transform` | `box-shadow` 做卡片浮层（本库卡片已用）、`overflow-x: auto` 做横向滑动条（必须放在 `<section style="display:flex; overflow-x:auto">` 中，整篇根容器也要是 `<section>`，**绝不能放在 `<td>` 里**——表格单元格会按内容撑宽，手机预览横向溢出）、轻微 `transform` 装饰 |
 
 ### 慎用（校验器会报 WARN）
 
@@ -67,7 +67,8 @@
 
 ## 3. 标签与结构约定
 
-- 正文内容层只使用：`<table>`、`<tr>`、`<td>`、`<th>`、`<section>`、`<p>`、`<span>`、`<strong>`、`<em>`、`<u>`、`<s>`、`<del>`、`<sup>`、`<sub>`、`<br>`、`<img>`；`<div>` 虽可用但会被改写，统一写 `<section>`；内联 SVG 慎用（优先字符图标）。
+- 正文内容层只使用：`<table>`、`<tr>`、`<td>`、`<th>`、`<section>`、`<p>`、`<span>`、`<strong>`、`<em>`、`<u>`、`<s>`、`<del>`、`<sup>`、`<sub>`、`<br>`、`<img>`、内联 `svg`（图标用，必须配文字标签）；`<div>` 虽可用但会被改写，统一写 `<section>`。
+- **整篇根容器用 `<section>`**（底色、内边距写在它上面），不要用 `<table>` 包裹整篇；表格只用于卡片/网格等局部布局，横向滚动条绝不能放进 `<td>`。
 - 标题不要用 `h1`–`h6`（会被编辑器改写样式），一律 `<p>` + 内联样式。
 - 所有样式内联；不允许 `class`/`id`。
 - **文字包裹**：每一个含中文/英文/数字的文本节点都要有 `leaf` 属性的祖先元素，通常直接写 `<span leaf="">文字</span>`；`<strong style="..."><span leaf="">文字</span></strong>` 里层也要包。

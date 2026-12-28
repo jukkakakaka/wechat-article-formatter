@@ -17,22 +17,19 @@
 
 ## 1. 页面外壳
 
-### 1.1 外层容器（底色写在 `td` 上）
+### 1.1 外层容器（用 `<section>`，底色写在自己身上）
 
 ```html
-<table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
-  <tr>
-    <td style="background-color: {{BG}}; padding-top: 26px; padding-right: 18px; padding-bottom: 26px; padding-left: 18px; border: none; font-family: {{FONT_BODY}}; color: {{TEXT}}; text-align: left;">
-      <!-- 以下所有正文组件都放在这个 td 里 -->
-    </td>
-  </tr>
-</table>
+<section style="background-color: {{BG}}; padding-top: 26px; padding-right: 18px; padding-bottom: 26px; padding-left: 18px; font-family: {{FONT_BODY}}; color: {{TEXT}}; text-align: left;">
+  <!-- 以下所有正文组件都放在这个 section 里 -->
+</section>
 ```
 
 说明：
 
-- 页面底色一定放在 `td` 的 `background-color` 上，不要只写在外层 `section`/`div` 上，预览或粘贴时最外层背景可能被剥掉。
-- 深色大面积区块同理，放在 `td` 里；不要做整页深色背景。
+- **根容器必须用 `<section>`，不要用 `<table>` 包整篇**：目录条是横向滑动（`display:flex; overflow-x:auto`），一旦放进 `td`，表格会按内容的 min-content 撑宽，手机预览立刻横向溢出。
+- 底色放在这个 `section` 的 `background-color` 上（不透明色），不要依赖粘贴目标默认底色。
+- 深色大面积区块放在内层 `td` 里；不要做整页深色背景。
 
 ---
 
@@ -68,47 +65,39 @@
 </table>
 ```
 
-### 2.4 目录卡（3 列卡片网格，章节 ≥ 3 时可选）
+### 2.4 目录卡（横向滑动卡片条，章节 ≥ 3 时可选）
 
 ```html
-<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px;">
-  <tr>
-    <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 10px; padding-left: 2px; text-align: left;">
-      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
-        <tr>
-          <td style="width: 3px; background-color: {{PRIMARY}}; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
-          <td style="border: none; padding-left: 8px; font-size: 13px; font-weight: bold; color: {{TITLE}}; letter-spacing: 0.1em; line-height: 1.5; text-align: left;"><span leaf="">目录</span><span style="color: {{MUTED}}; font-weight: normal; font-size: 10px; font-family: {{FONT_MONO}}; letter-spacing: 0.12em;"><span leaf="">　CONTENTS</span></span></td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-  <tr>
-    <td style="border: none;">
-      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; border-collapse: separate; border-spacing: 5px;">
-        <tr>
-          <td style="width: 33.33%; background-color: {{PRIMARY}}; border: none; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 8px; padding-bottom: 11px; padding-left: 9px; vertical-align: top; text-align: left;">
-            <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #ffffff; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 01</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: #ffffff; line-height: 1.45; text-align: left;"><span leaf="">{{第一章短标题}}</span></p>
-            <p style="margin: 0; font-size: 10px; color: {{PRIMARY_SOFT}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
-          </td>
-          <td style="width: 33.33%; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 8px; padding-bottom: 11px; padding-left: 9px; vertical-align: top; text-align: left; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);">
-            <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 02</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.45; text-align: left;"><span leaf="">{{第二章短标题}}</span></p>
-            <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
-          </td>
-          <td style="width: 33.33%; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 8px; padding-bottom: 11px; padding-left: 9px; vertical-align: top; text-align: left; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);">
-            <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 03</span></p>
-            <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.45; text-align: left;"><span leaf="">{{第三章短标题}}</span></p>
-            <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
-          </td>
-        </tr>
-      </table>
-    </td>
-  </tr>
-</table>
+<section style="margin: 0 0 22px; text-align: left;">
+  <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-bottom: 10px;">
+    <tr>
+      <td style="width: 3px; background-color: {{PRIMARY}}; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+      <td style="border: none; padding-left: 8px; font-size: 13px; font-weight: bold; color: {{TITLE}}; letter-spacing: 0.1em; line-height: 1.5; text-align: left;"><span leaf="">目录</span><span style="color: {{MUTED}}; font-weight: normal; font-size: 10px; font-family: {{FONT_MONO}}; letter-spacing: 0.12em;"><span leaf="">　CONTENTS</span></span></td>
+      <td style="border: none; font-size: 10px; font-weight: bold; color: {{PRIMARY}}; letter-spacing: 0.04em; line-height: 1.5; text-align: right;"><span leaf="">左右滑动 →</span></td>
+    </tr>
+  </table>
+  <section style="display: flex; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-top: 2px; padding-bottom: 8px; text-align: left;">
+      <section style="flex-shrink: 0; width: 112px; margin-right: 8px; background-color: {{PRIMARY}}; border: none; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 9px; padding-bottom: 11px; padding-left: 10px; text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: #ffffff; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 01</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: #ffffff; line-height: 1.45; text-align: left;"><span leaf="">{{第一章短标题}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{PRIMARY_SOFT}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
+      </section>
+      <section style="flex-shrink: 0; width: 112px; margin-right: 8px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 9px; padding-bottom: 11px; padding-left: 10px;  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 02</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.45; text-align: left;"><span leaf="">{{第二章短标题}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
+      </section>
+      <section style="flex-shrink: 0; width: 112px; margin-right: 8px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 11px; padding-right: 9px; padding-bottom: 11px; padding-left: 10px;  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05); text-align: left;">
+        <p style="margin: 0; margin-bottom: 6px; font-size: 9px; font-weight: bold; letter-spacing: 0.14em; color: {{PRIMARY}}; font-family: {{FONT_MONO}}; line-height: 1.4; text-align: left;"><span leaf="">PART 03</span></p>
+        <p style="margin: 0; margin-bottom: 3px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.45; text-align: left;"><span leaf="">{{第三章短标题}}</span></p>
+        <p style="margin: 0; font-size: 10px; color: {{MUTED}}; line-height: 1.5; text-align: left;"><span leaf="">{{关键词小标}}</span></p>
+      </section>
+  </section>
+</section>
 ```
 
-> 卡片数量：**3 个排一行、6 个排两行**（第二行照抄第一行结构，PART 序号顺延）；超过 6 个取最有信息量的 6 个。同一行卡片由表格行自动等高；**不要用 `inline-block` 拼横向滑动条**（`nowrap` 加固定宽会把整张表撑宽、撑破手机预览）。
+> 6 张卡依次排开（`flex-shrink: 0; width: 112px`），**flex 默认 stretch，卡片自动等高**；外层 `overflow-x: auto` 实现横向滑动，右上角必须有「左右滑动 →」提示。
+> **前提：整篇根容器必须是 `<section>`（见 1.1），目录条不能放进 `<td>` 里**——表格单元格会按内容撑宽，导致手机预览横向溢出。
 > `strict` 档删掉关键词小标那一行、标题用完整原标题；`light/bold` 档可把长原标题拆成「短标题 + 小标」（如「换个思路」+「先搬家 · 再清空」）。首卡主色实底高亮，其余白底描边 + 轻阴影。放在封面与开头引言之后、前言正文之前；章节少于 3 个不做。
 
 ---
@@ -512,22 +501,43 @@
 ```html
 <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 22px; margin-bottom: 4px; border-collapse: separate; border-spacing: 0; border-radius: {{RADIUS}};">
   <tr>
-    <td style="background-color: {{SURFACE}}; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 22px; padding-right: 16px; padding-bottom: 18px; padding-left: 16px; text-align: center;">
-      <p style="margin: 0; margin-bottom: 16px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.75; letter-spacing: 0.01em; text-align: center;"><span leaf="">{{互动引导语，一句话}}</span></p>
-      <table border="0" cellpadding="0" cellspacing="0" style="margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 8px;">
+    <td style="background-color: {{SURFACE}}; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: {{RADIUS}}; padding-top: 24px; padding-right: 16px; padding-bottom: 18px; padding-left: 16px; text-align: center;">
+      <p style="margin: 0; margin-bottom: 18px; font-size: 13px; font-weight: bold; color: {{TITLE}}; line-height: 1.75; letter-spacing: 0.01em; text-align: center;"><span leaf="">{{互动引导语，一句话}}</span></p>
+      <table border="0" cellpadding="0" cellspacing="0" style="margin-top: 0; margin-bottom: 0; margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 18px;">
         <tr>
-          <td style="width: 84px; height: 36px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 18px; font-size: 13px; font-weight: bold; color: {{PRIMARY_DARK}}; text-align: center; line-height: 34px; letter-spacing: 0.04em; font-family: {{FONT_BODY}};"><span leaf="">点赞</span></td>
-          <td style="width: 84px; height: 36px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 18px; font-size: 13px; font-weight: bold; color: {{PRIMARY_DARK}}; text-align: center; line-height: 34px; letter-spacing: 0.04em; font-family: {{FONT_BODY}};"><span leaf="">转发</span></td>
-          <td style="width: 84px; height: 36px; background-color: {{PRIMARY}}; border: none; border-width: 1px; border-style: solid; border-color: {{PRIMARY}}; border-radius: 18px; font-size: 13px; font-weight: bold; color: #ffffff; text-align: center; line-height: 34px; letter-spacing: 0.04em; font-family: {{FONT_BODY}};"><span leaf="">推荐</span></td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 42px; height: 42px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 12px; text-align: center; line-height: 38px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{PRIMARY_DARK}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10.5v9.2H4.4a1 1 0 0 1-1-1v-7.2a1 1 0 0 1 1-1H7z"/><path d="M7 10.5l3.4-6.8a1.5 1.5 0 0 1 2.8.8v4.9h4.7a1.8 1.8 0 0 1 1.8 2.1l-1.1 6.6a2 2 0 0 1-2 1.6H7"/></svg></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{MUTED}}; line-height: 1.4; letter-spacing: 0.04em; text-align: center;"><span leaf="">点赞</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 42px; height: 42px; background-color: #ffffff; border: none; border-width: 1px; border-style: solid; border-color: {{BORDER}}; border-radius: 12px; text-align: center; line-height: 38px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{PRIMARY_DARK}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7"/><path d="M9 7h8v8"/></svg></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{MUTED}}; line-height: 1.4; letter-spacing: 0.04em; text-align: center;"><span leaf="">转发</span></p>
+          </td>
+          <td style="border: none; padding-top: 0; padding-right: 0; padding-bottom: 0; padding-left: 0; text-align: center; vertical-align: top;">
+            <table border="0" cellpadding="0" cellspacing="0" style="margin-left: auto; margin-right: auto; border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="width: 42px; height: 42px; background-color: {{PRIMARY_SOFT}}; border: none; border-width: 1px; border-style: solid; border-color: {{PRIMARY}}; border-radius: 12px; text-align: center; line-height: 38px; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="{{PRIMARY}}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.6l2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/></svg></td>
+              </tr>
+            </table>
+            <p style="margin: 7px 0 0; font-size: 11px; font-weight: bold; color: {{PRIMARY}}; line-height: 1.4; letter-spacing: 0.04em; text-align: center;"><span leaf="">推荐</span></p>
+          </td>
         </tr>
       </table>
-      <p style="margin: 16px 0 0; font-size: 9px; color: {{MUTED}}; letter-spacing: 0.22em; line-height: 1.5; text-align: center; font-family: {{FONT_MONO}};"><span leaf="">THANKS FOR READING</span></p>
+      <p style="margin: 16px 0 0; font-size: 9px; color: {{MUTED}}; letter-spacing: 0.24em; line-height: 1.5; text-align: center; font-family: {{FONT_MONO}};"><span leaf="">THANKS FOR READING</span></p>
     </td>
   </tr>
 </table>
 ```
 
-> 引导语只能基于原文/用户提供（`light` 档写一句中性互动；`bold` 档可重写 CTA）；三颗胶囊等宽等高，前两颗白底描边、第三颗「推荐」主色实底；**用文字胶囊，不放 ♥/★ 等字符图标，也不用内联 SVG**。`strict` 档不生成这张卡。
+> 引导语只能基于原文/用户提供（`light` 档写一句中性互动；`bold` 档可重写 CTA）；三块 42×42 圆角图标块 + 11px 标签，前两块白底描边、第三块「推荐」浅主色底 + 主色描边；图标是 20px 内联 SVG 线描（点赞 / 转发 / 星标），**下方文字标签不能省**——个别编辑器版本清掉 SVG 时还有标签兜底。`strict` 档不生成这张卡。
 
 ---
 
