@@ -1,50 +1,88 @@
 {
   "skill_name": "wechat-article-formatter",
+  "version": "3.0",
+  "how_to_check": "成品用 `python3 scripts/check_article.py <输出.html> --strict` 校验（要求 0 ERROR 0 WARN）；技能资产用 `python3 scripts/lint_assets.py --strict`。下面各用例的“校验通过”均指前者返回 0。",
   "evals": [
     {
       "id": 1,
       "prompt": "将一篇关于'AI时代普通人的机会'的文章（含3个真实案例+结论）排版为科技感的微信公众号 HTML，要求案例用卡片分开，结论高亮，所有样式内联。",
-      "expected_output": "生成内联样式 HTML 片段，科技暗色背景，三个事件各用独立卡片，结论用大字加粗蓝色突出，无 CSS 变量/动画/外链字体",
-      "files": [],
+      "expected_output": "生成带预览外壳的完整 HTML；内容层为白底 + 深色强调卡片的暗夜极客风：标题 + 装饰、开头段落带 1 处克制的关键词下划线、三个案例各一张卡片、结论用深色卡片 + 紫色大字突出、文末签名区（占位符）；所有文字包 <span leaf=\"\">，check_article.py --strict 0 错误 0 警告。",
+      "files": ["examples/eval-1-tech.html"],
       "assertions": [
-        "输出是合法 HTML 片段（不含 <!DOCTYPE>、<html> 标签）",
-        "所有样式使用内联 style 属性，无 <style> 标签",
-        "无 CSS 变量（无 var(--...)）",
-        "无 animation 或 @keyframes",
-        "无外链字体引用（无 Google Fonts URL）",
-        "三个案例有明显视觉区分",
-        "结论文字有视觉强调",
-        "使用微信安全字体（PingFang SC 或 Microsoft YaHei）"
+        "交付物是带网页/手机切换与复制按钮的完整预览 HTML，正文位于 id=\"article-content\" 元素内",
+        "内容层是纯片段，不含 <!DOCTYPE>、<html>、<head>、<body>、<style>、<script>、<div>",
+        "scripts/check_article.py --strict 返回 0 个错误、0 个警告",
+        "每一个含中文/英文/数字的文本节点都被带 leaf 属性的元素包住（含 strong、带样式 span 内文字）",
+        "三个案例各有一个独立卡片容器；结论有独立深色高亮容器",
+        "文末有一处签名区且带 {{作者名}}/{{一句话简介}} 占位",
+        "关键词下划线 ≤1 处/段，带下划线的段落 ≤75%，<strong> 锚点 ≤5",
+        "内容层没有 display:grid、position、float、overflow:hidden、CSS 变量、外链字体、white-space:pre",
+        "所有 table 带 border=\"0\" cellpadding=\"0\" cellspacing=\"0\"，所有 td 的 style 含 border 声明，圆角 table 带 separate+spacing:0",
+        "原文文字未增删、未改写"
       ]
     },
     {
       "id": 2,
       "prompt": "将一篇关于父子关系的温情散文排版为温暖风格的微信公众号 HTML，要求暖色系、大行距、诗意引用块风格。",
-      "expected_output": "生成内联样式 HTML 片段，暖色调（米黄/棕橙），行距≥1.75，包含 blockquote 或装饰性文字卡片，温馨氛围",
-      "files": [],
+      "expected_output": "生成带预览外壳的完整 HTML；内容层为温情故事风（暖橙 #e8845a / 米白 #fdf8f2）：居中衬线标题、首行缩进正文（行距 2.0）、圆角暖色引用卡、一处关键词下划线 + 一处主色加粗、符号分割线与签名区；check_article.py --strict 通过。",
+      "files": ["examples/eval-2-warmth.html"],
       "assertions": [
-        "输出是合法 HTML 片段",
-        "所有样式内联",
-        "无 CSS 变量",
-        "使用暖色系配色",
-        "行距不低于 1.7",
-        "包含引用块或诗意装饰元素",
-        "无外链字体引用"
+        "交付物是完整预览 HTML，内容层为纯片段，scripts/check_article.py --strict 返回 0",
+        "内容层使用暖色系配色（米白底/暖橙主色），全篇色值与温情故事规范包一致",
+        "正文行距不低于 1.9，标题居中且为衬线字体",
+        "包含圆角引用卡（border-radius 14px、左 4px 暖橙线）与符号分割线",
+        "每个文本节点都有 <span leaf=\"\"> 包裹",
+        "超长段落已在句末拆短，原文文字未改；关键词下划线与锚点加粗符合密度规则",
+        "文末有唯一一处签名区"
       ]
     },
     {
       "id": 3,
       "prompt": "将一篇课程推广文（含课程亮点列表、价格、报名方式）排版为营销风格微信公众号 HTML，要求视觉冲击力强、重点突出。",
-      "expected_output": "生成内联样式 HTML 片段，深色 Banner，金色强调色，编号卡片列表，价格区深色背景大字展示，CTA 按钮视觉突出",
+      "expected_output": "生成带预览外壳的完整 HTML；内容层为营销推广风：红底圆角 Banner（白字主副标题）、三条编号卖点卡（红底序号 + 浅橙内容）、浅红价格区含 <del> 原价与 30px 红色现价、红色胶囊行动按钮、签名区；check_article.py --strict 通过。",
+      "files": ["examples/eval-3-promo.html"],
+      "assertions": [
+        "交付物是完整预览 HTML，内容层为纯片段，scripts/check_article.py --strict 返回 0",
+        "顶部有整块红色 Banner 承载标题与副标题",
+        "三个卖点用带编号徽章的卡片呈现，且卡片为居中/圆角结构（table 单元格，不依赖 inline-block）",
+        "价格区视觉突出（大字 + 对比色 + <del> 原价）",
+        "行动指引是独立按钮式容器；文末有签名区",
+        "所有文字包 <span leaf=\"\">，没有未包裹文本",
+        "强调色控制在红色系 + 可选橙/浅红，无杂色",
+        "原文文字未增删、未改写"
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "将一篇约 1500 字的 AI 工具教程（含 4 个二级标题、1 个外部链接、1 个命令/提示词代码块、1 个表格）排版为公众号文章，品牌主色 #1677ff，要求长文结构清晰、外链可追溯、手机端不横向滚动。",
+      "expected_output": "生成带预览外壳的完整 HTML；选科技极客规范包并应用品牌色 #1677ff 及其深浅派生色；左竖条标题 + 开头引言卡 + 3 条本文看点目录卡；4 个二级标题带等宽编号 01–04；3 个步骤卡、深色代码块、数据表、警示条；外链转为上标 [1] 并在文末生成参考资料；文章有克制的关键词下划线与锚点加粗；文末签名区；check_article.py --strict 通过。",
+      "files": ["examples/eval-4-guide.html"],
+      "assertions": [
+        "交付物是完整预览 HTML，内容层为纯片段，scripts/check_article.py --strict 返回 0 错误 0 警告",
+        "品牌主色 #1677ff 用于主色位置，衍生出 PRIMARY_DARK 与 PRIMARY_SOFT，未直接拿浅色当正文色",
+        "长文开头有引言卡（或首段导语卡）与目录卡（章节 ≥3 时展示 3 个原标题）",
+        "4 个二级标题带连续编号 01–04 且各有视觉锚点，风格统一",
+        "外部链接转为上标 [1]，文末参考资料与之一一对应，内容层无 <a href>",
+        "代码块为多行 <p> 结构、使用等宽字体与全角空格缩进，未出现 white-space:pre/pre-wrap",
+        "所有文本节点带 <span leaf=\"\">；表格满足 border/cellpadding/cellspacing 与 td border 规则",
+        "关键词下划线标记段落占比在 30%–60% 之间，<strong> 锚点不超过 5 处",
+        "没有超过 350px 的固定像素宽度；长链接/代码行有 word-break: break-all",
+        "原文事实、数字、链接文字未改写"
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "用户丢来一份没有 Markdown 标记的纯文本/Word 稿（约 1800 字，有小标题、编号列表、一处英文直引号和中文半角逗号），要求直接排成公众号推文，风格随你定。",
+      "expected_output": "先用 scripts/ingest.py 归一化成 {标题}.draft.md 草稿（不中断询问，交付时说明推断的标题/章节）；自动选风格并按规范包装配：章节自动编号（结语章 ∞）、长段在句末拆短（只加换行）、中文语境半角标点转全角、直引号转弯引号、关键词下划线克制覆盖 30%–60% 段落、文末签名区占位；check_article.py --strict 通过。",
       "files": [],
       "assertions": [
-        "输出是合法 HTML 片段",
-        "所有样式内联",
-        "无 CSS 变量",
-        "课程亮点有列表或卡片呈现",
-        "价格信息视觉突出（大字、对比色或背景色）",
-        "无外链字体引用",
-        "整体色彩对比度高（强调色明显）"
+        "输入先经 ingest.py（或等效人工规则）归一化为 Markdown 草稿，未改写原文句子",
+        "交付说明列出识别到的章节/标题推断；自拟标题只用于标题位与文件名，未插入正文",
+        "二级标题有连续编号且结语章使用 ∞；长段拆分只发生在句末，原文文字未增删",
+        "中文语境半角标点与英文直引号已改为全角/弯引号，代码/URL/英文缩写内部未被误改",
+        "校验输出 0 错误 0 警告；关键词下划线 ≤1 处/段且标记段落占比 ≤75%，锚点加粗 ≤5",
+        "所有文字包 <span leaf=\"\">，外层底色/对齐显式设置，td 与 table 属性齐全",
+        "文末有唯一签名区，使用 {{作者名}}/{{一句话简介}} 占位并在交付时提醒替换"
       ]
     }
   ]

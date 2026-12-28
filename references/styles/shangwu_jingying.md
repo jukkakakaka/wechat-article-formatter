@@ -1,0 +1,114 @@
+# 商务精英 · business
+
+**适用**：行业分析、财报解读、B 端业务、企业通告、复盘报告。语气克制、可信，数据与结论先行。
+**样张**：`references/styles/shangwu_jingying.html`
+
+## 令牌
+
+```text
+PRIMARY        #1a3a5c
+PRIMARY_DARK   #122a44
+PRIMARY_SOFT   #eef2f7
+BG             #ffffff
+SURFACE        #f6f8fa
+TITLE          #16202c
+TEXT           #333333
+MUTED          #7a8794
+BORDER         #dbe2ea
+ACCENT         #8a97a6
+CODE_BG        #1b2a3a
+CODE_TEXT      #dbe6f0
+RADIUS         4px
+FONT_HEAD      FONT_SANS（加粗，字距 0.02em）
+FONT_BODY      FONT_SANS
+FONT_MONO      FONT_MONO
+```
+
+## 行内标记
+
+| 用途 | style 写法 |
+|------|-----------|
+| 关键词下划线（每段 0–1 处） | `border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: #1a3a5c; font-weight: bold;` |
+| 锚点加粗（全文 ≤5） | `color: #122a44; font-weight: bold;` |
+| 浅底高亮（原文 `==xx==`，每段 ≤1） | `background-color: #eef2f7; color: #122a44; padding-left: 4px; padding-right: 4px; border-radius: 2px;` |
+| 术语首现（仅首次） | `color: #1a3a5c;` |
+
+## 标志组件
+
+### 章节标题（编号 + 左竖条）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+  <tr>
+    <td style="width: 40px; border: none; vertical-align: top;">
+      <p style="margin: 0; font-size: 20px; font-weight: bold; color: #1a3a5c; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">01</span></p>
+    </td>
+    <td style="border: none; border-left-width: 3px; border-left-style: solid; border-left-color: #1a3a5c; padding-left: 12px;">
+      <p style="margin: 0; font-size: 17px; font-weight: bold; color: #16202c; line-height: 1.5; letter-spacing: 0.02em;"><span leaf="">章节标题</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+### 数据表（偶数行浅底）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 16px; margin-bottom: 16px; border-collapse: collapse;">
+  <tr>
+    <td style="background-color: #eef2f7; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #122a44; line-height: 1.6; text-align: left;"><span leaf="">指标</span></td>
+    <td style="background-color: #eef2f7; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #122a44; line-height: 1.6; text-align: left;"><span leaf="">本期</span></td>
+    <td style="background-color: #eef2f7; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #122a44; line-height: 1.6; text-align: left;"><span leaf="">变化</span></td>
+  </tr>
+  <tr>
+    <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #dbe2ea; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #333333; line-height: 1.6; text-align: left;"><span leaf="">数据一</span></td>
+    <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #dbe2ea; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #333333; line-height: 1.6; text-align: left;"><span leaf="">42%</span></td>
+    <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #dbe2ea; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #1a3a5c; font-weight: bold; line-height: 1.6; text-align: left;"><span leaf="">+3.2%</span></td>
+  </tr>
+  <tr>
+    <td style="background-color: #f6f8fa; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #333333; line-height: 1.6; text-align: left;"><span leaf="">数据二</span></td>
+    <td style="background-color: #f6f8fa; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #333333; line-height: 1.6; text-align: left;"><span leaf="">1,280</span></td>
+    <td style="background-color: #f6f8fa; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #1a3a5c; font-weight: bold; line-height: 1.6; text-align: left;"><span leaf="">+8.0%</span></td>
+  </tr>
+</table>
+```
+
+## 完整文章骨架
+
+1. 标题区：`components.md` 2.2 左对齐竖条标题（首选）或 2.1 居中标题
+2. 导语：原文开头有 `>` 块 → 4.3 引言卡；长文可用 2.3 导语卡放原文首段
+3. 目录卡 2.4（章节 ≥ 3 且长文时可选）
+4. 正文章节：本包「章节标题」→ 正文 3.4（带关键词下划线）→ 按内容插入引用 4.1 / 数据表 6.1 / 数据条 6.2 / 要点卡 5.1 / 细线 8.1
+5. 参考资料 10.2（原文含外链时）
+6. 签名区 11.2（默认，末尾唯一）
+7. 行动区 11.1（仅原文已有引导时）
+
+## 文章类型 → 配方
+
+| 文章类型 | 核心组合 | 点缀 |
+|----------|----------|------|
+| 行业 / 财报分析 | 左对齐标题 · 导语卡 · 章节标题 · 数据表/数据条 · 要点卡 | 引用 4.1、细线、目录卡 |
+| B 端产品 / 方案说明 | 左对齐标题 · 章节标题 · 要点卡 ×N · 三栏数据条 | 引用、提示条、分割线 |
+| 企业通告 / 季度复盘 | 居中标题 · 章节标题 · 正文 · 数据表 · 提示条 | 细线、数据卡 |
+| 演讲 / 访谈整理 | 居中标题 · 引言卡 · 章节标题 · 引用 ×N · 正文 | 目录卡、细线 |
+| 管理 / 经营随笔 | 左对齐标题 · 章节标题 · 正文 · 引用 · 要点卡 | 细线、下划线 |
+
+## Markdown → 排版映射
+
+| Markdown | 用哪个 | 本风格处理 |
+|----------|--------|------------|
+| `# 标题` | 标题区 2.2 | 22px 加粗深墨色 + 标题下 3px 短深蓝线 |
+| `## 章节` | 本包章节标题 | 等宽蓝色 `01` + 左竖条 3px + 17px 加粗 |
+| `### 子标题` | 3.1 左竖条小标题 | 竖条换 `PRIMARY`，字号 16px |
+| 开头 `>` | 4.3 引言卡 | 浅蓝底 `PRIMARY_SOFT`，可不带落款 |
+| 正文 `>` | 4.1 引用块 | `SURFACE` 底 + 左 4px 深蓝粗线 |
+| `**加粗**` | 锚点加粗 | `PRIMARY_DARK` 加粗，全文 ≤5 处 |
+| `==高亮==` | 浅底高亮 | `PRIMARY_SOFT` 底、`PRIMARY_DARK` 字 |
+| `++下划线++` / 自动标记 | 关键词下划线 | 深蓝 2px 底边 + 加粗，每段 ≤1 处 |
+| ` ```代码``` ` | 9.1 代码块 | `CODE_BG #1b2a3a`、`CODE_TEXT #dbe6f0`，逐行 `<p>` |
+| `` `行内代码` `` | 9.4 行内代码 | 浅灰底 + 深蓝字 |
+| `![说明](url)` | 7.1 单图 | 圆角 `RADIUS`，有说明才加图注 |
+| `[text](url)` | 10.1 + 10.2 | 上标 `[n]` + 文末参考资料 |
+| `- 列表` / `1. 步骤` | 3.7 / 5.3 步骤卡 | 数据/步骤超过 3 项时改用数据表或步骤卡 |
+| 表格 | 6.1 数据表 | 表头浅蓝底加粗，偶数行 `#f6f8fa` |
+| `---` | 8.1 细线 | `BORDER #dbe2ea`，上下 22px |
+| 文末 | 11.2 签名区 | 浅底 `#eef2f7` + 顶部 2px 深蓝线 |

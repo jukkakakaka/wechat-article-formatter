@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>微信文章预览 - 用 AI 把会议纪要变成行动清单</title>
+  <style>
+    /* ===== 预览外壳（仅本地预览用，不会进入公众号） ===== */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #f2f2f2; padding-top: 60px;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    #preview-toolbar {
+      position: fixed; top: 0; left: 0; right: 0; height: 52px;
+      background: #fff; border-bottom: 1px solid #e8e8e8;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 20px; z-index: 9999; box-shadow: 0 2px 8px rgba(0, 0, 0, .06);
+    }
+    .toolbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .toolbar-modes { display: flex; gap: 4px; flex-shrink: 0; }
+    .mode-btn {
+      padding: 6px 14px; border: 1px solid #e0e0e0; border-radius: 20px;
+      background: #fff; font-size: 13px; cursor: pointer; color: #555;
+    }
+    .mode-btn.active { background: #07c160; border-color: #07c160; color: #fff; }
+    .style-label {
+      font-size: 12px; color: #999; overflow: hidden;
+      text-overflow: ellipsis; white-space: nowrap;
+    }
+    .toolbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    #copy-btn {
+      padding: 7px 18px; background: #07c160; color: #fff;
+      border: none; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    #copy-btn.copied { background: #4caf50; }
+    #preview-wrap {
+      display: flex; justify-content: center;
+      padding: 24px 16px 48px; min-height: 100vh;
+    }
+    #preview-container { width: 100%; max-width: 677px; background: transparent; }
+    #preview-container.mobile { max-width: 390px; }
+    #article-content { background: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- 工具栏（预览专用，不进入公众号） -->
+  <div id="preview-toolbar">
+    <div class="toolbar-left">
+      <div class="toolbar-modes">
+        <button class="mode-btn active" onclick="setMode('pc')" id="btn-pc">🖥 网页</button>
+        <button class="mode-btn" onclick="setMode('mobile')" id="btn-mobile">📱 手机</button>
+      </div>
+      <span class="style-label" id="style-label">科技极客 · 品牌色 #1677ff</span>
+    </div>
+    <div class="toolbar-right">
+      <button id="copy-btn" onclick="copyArticle()">📋 复制到公众号</button>
+    </div>
+  </div>
+
+  <!-- 预览区域 -->
+  <div id="preview-wrap">
+    <div id="preview-container">
+      <!-- 只有这块内容会被复制进公众号编辑器；外侧的 div 仅为预览定位 -->
+      <section id="article-content">
+<!--ARTICLE_CONTENT_START-->
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%;">
+  <tr>
+    <td style="background-color: #ffffff; padding-top: 26px; padding-right: 18px; padding-bottom: 26px; padding-left: 18px; border: none; font-family: 'PingFang SC','Microsoft YaHei',sans-serif; text-align: left;">
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 4px; margin-bottom: 14px;">
+        <tr>
+          <td style="border: none; border-left-width: 4px; border-left-style: solid; border-left-color: #1677ff; padding-left: 12px;">
+            <p style="margin: 0; font-size: 21px; font-weight: bold; color: #18222e; line-height: 1.5; letter-spacing: 0.02em;"><span leaf="">用 AI 把会议纪要变成行动清单</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="margin-bottom: 20px;">
+        <tr>
+          <td style="width: 42px; height: 2px; background-color: #1677ff; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+          <td style="width: 2px; border: none; font-size: 0; line-height: 0;"> </td>
+          <td style="width: 12px; height: 2px; background-color: #17a2b8; border: none; font-size: 0; line-height: 0;"><span leaf=""><br></span></td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="background-color: #edf3ff; border: none; border-radius: 6px; padding-top: 16px; padding-right: 18px; padding-bottom: 16px; padding-left: 18px;">
+            <p style="margin: 0; font-size: 15px; line-height: 1.9; color: #18222e; text-align: left; font-family: 'Songti SC','STSong','SimSun',serif;"><span leaf="">“会议开完不是结束，把每句话落到人和日期上，才算真正开完。”</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 0; margin-bottom: 22px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="background-color: #f4f7fc; border: none; border-left-width: 3px; border-left-style: solid; border-left-color: #1677ff; border-radius: 6px; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px;">
+            <p style="margin: 0; margin-bottom: 8px; font-size: 13px; font-weight: bold; color: #125cc7; letter-spacing: 0.1em; line-height: 1.6;"><span leaf="">本文看点</span></p>
+            <p style="margin: 0; margin-bottom: 4px; font-size: 14px; line-height: 1.8; color: #33404d; text-align: left;"><span leaf="">01　为什么会议纪要总是没人看</span></p>
+            <p style="margin: 0; margin-bottom: 4px; font-size: 14px; line-height: 1.8; color: #33404d; text-align: left;"><span leaf="">02　三步做出能执行的纪要</span></p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #33404d; text-align: left;"><span leaf="">04　常见坑</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+        <tr>
+          <td style="width: 38px; border: none; vertical-align: middle;">
+            <p style="margin: 0; font-size: 19px; font-weight: bold; color: #125cc7; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">01</span></p>
+          </td>
+          <td style="border: none; vertical-align: middle; padding-left: 10px; border-left-width: 1px; border-left-style: solid; border-left-color: #d7e5f4;">
+            <p style="margin: 0; font-size: 18px; font-weight: bold; color: #18222e; line-height: 1.5;"><span leaf="">为什么会议纪要总是没人看</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">很多纪要发出来就沉底了，原因通常不在文笔，而在于它只记录了谁说了什么，却没有告诉读者接下来要做什么。</span></p>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">一份没人看的纪要，往往</span><span style="border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: #1677ff; font-weight: bold; color: #18222e;"><span leaf="">没有负责人和截止时间</span></span><span leaf="">。读者需要自己从大段文字里找任务、猜优先级，索性就不看了。</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+        <tr>
+          <td style="width: 38px; border: none; vertical-align: middle;">
+            <p style="margin: 0; font-size: 19px; font-weight: bold; color: #125cc7; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">02</span></p>
+          </td>
+          <td style="border: none; vertical-align: middle; padding-left: 10px; border-left-width: 1px; border-left-style: solid; border-left-color: #d7e5f4;">
+            <p style="margin: 0; font-size: 18px; font-weight: bold; color: #18222e; line-height: 1.5;"><span leaf="">三步做出能执行的纪要</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">用好 AI 的关键，是把它当成一个听写员，而不是替你拿主意的人。先让它把内容整理成固定字段，再由人来把关。</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px; margin-bottom: 12px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="width: 34px; border: none; vertical-align: top; padding-top: 12px; padding-bottom: 12px; padding-left: 12px;">
+            <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="background-color: #1677ff; color: #ffffff; border: none; border-radius: 6px; width: 24px; height: 24px; text-align: center; font-size: 13px; font-weight: bold; line-height: 24px;"><span leaf="">1</span></td>
+              </tr>
+            </table>
+          </td>
+          <td style="background-color: #f4f7fc; border: none; border-radius: 6px; padding-top: 12px; padding-right: 14px; padding-bottom: 12px; padding-left: 4px;">
+            <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33404d; text-align: left;"><span leaf="">把录音或速记稿交给 AI，要求它只输出四栏：结论、待办、负责人、截止时间。</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px; margin-bottom: 12px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="width: 34px; border: none; vertical-align: top; padding-top: 12px; padding-bottom: 12px; padding-left: 12px;">
+            <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="background-color: #1677ff; color: #ffffff; border: none; border-radius: 6px; width: 24px; height: 24px; text-align: center; font-size: 13px; font-weight: bold; line-height: 24px;"><span leaf="">2</span></td>
+              </tr>
+            </table>
+          </td>
+          <td style="background-color: #f4f7fc; border: none; border-radius: 6px; padding-top: 12px; padding-right: 14px; padding-bottom: 12px; padding-left: 4px;">
+            <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33404d; text-align: left;"><span leaf="">对照原文逐条核对人名、日期和数字，删掉没有依据的推测。</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="width: 34px; border: none; vertical-align: top; padding-top: 12px; padding-bottom: 12px; padding-left: 12px;">
+            <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; border-spacing: 0;">
+              <tr>
+                <td style="background-color: #1677ff; color: #ffffff; border: none; border-radius: 6px; width: 24px; height: 24px; text-align: center; font-size: 13px; font-weight: bold; line-height: 24px;"><span leaf="">3</span></td>
+              </tr>
+            </table>
+          </td>
+          <td style="background-color: #f4f7fc; border: none; border-radius: 6px; padding-top: 12px; padding-right: 14px; padding-bottom: 12px; padding-left: 4px;">
+            <p style="margin: 0; font-size: 15px; line-height: 1.75; color: #33404d; text-align: left;"><span leaf="">把待办按负责人分组，标出本周必须完成的项，再发到群里。</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">可以直接复制的提示词如下，</span><span style="border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: #1677ff; font-weight: bold; color: #18222e;"><span leaf="">格式先定死，内容才稳定</span></span><span leaf="">：</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 12px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="background-color: #0f1b2d; border: none; border-radius: 6px; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px; text-align: left; word-break: break-all;">
+            <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #dbe7f3; font-family: 'Courier New',Courier,monospace;"><span leaf="">你是一名会议记录员。请把下面的会议内容整理成四栏：</span></p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #dbe7f3; font-family: 'Courier New',Courier,monospace;"><span leaf="">结论 / 待办 / 负责人 / 截止时间。</span></p>
+            <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #dbe7f3; font-family: 'Courier New',Courier,monospace;"><span leaf="">没有提到的信息写“未确认”，不要猜测。</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">如果想让模型直接读取会议录音转写，可以参考 OpenAI 文档</span><sup style="font-size: 11px; color: #125cc7; vertical-align: super; line-height: 1;"><span leaf="">[1]</span></sup><span leaf="">。</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+        <tr>
+          <td style="width: 38px; border: none; vertical-align: middle;">
+            <p style="margin: 0; font-size: 19px; font-weight: bold; color: #125cc7; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">03</span></p>
+          </td>
+          <td style="border: none; vertical-align: middle; padding-left: 10px; border-left-width: 1px; border-left-style: solid; border-left-color: #d7e5f4;">
+            <p style="margin: 0; font-size: 18px; font-weight: bold; color: #18222e; line-height: 1.5;"><span leaf="">一份可执行的会议纪要长什么样</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">下面是一份整理后的行动清单示例，</span><span style="border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: #1677ff; font-weight: bold; color: #18222e;"><span leaf="">每一条都能对应到具体的人和时间</span></span><span leaf="">。</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 16px; margin-bottom: 16px; border-collapse: collapse;">
+        <tr>
+          <td style="background-color: #edf3ff; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #125cc7; line-height: 1.6; text-align: left;"><span leaf="">待办事项</span></td>
+          <td style="background-color: #edf3ff; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #125cc7; line-height: 1.6; text-align: left;"><span leaf="">负责人</span></td>
+          <td style="background-color: #edf3ff; border: none; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 13px; font-weight: bold; color: #125cc7; line-height: 1.6; text-align: left;"><span leaf="">截止时间</span></td>
+        </tr>
+        <tr>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">整理客户反馈清单</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">小周</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">本周五</span></td>
+        </tr>
+        <tr>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">确认新版报价单</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">阿玲</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">下周二</span></td>
+        </tr>
+        <tr>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">预约下周复盘会</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">小周</span></td>
+          <td style="border: none; border-bottom-width: 1px; border-bottom-style: solid; border-bottom-color: #d7e5f4; padding-top: 9px; padding-right: 8px; padding-bottom: 9px; padding-left: 8px; font-size: 14px; color: #33404d; line-height: 1.6; text-align: left;"><span leaf="">下周三</span></td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+        <tr>
+          <td style="width: 38px; border: none; vertical-align: middle;">
+            <p style="margin: 0; font-size: 19px; font-weight: bold; color: #125cc7; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">04</span></p>
+          </td>
+          <td style="border: none; vertical-align: middle; padding-left: 10px; border-left-width: 1px; border-left-style: solid; border-left-color: #d7e5f4;">
+            <p style="margin: 0; font-size: 18px; font-weight: bold; color: #18222e; line-height: 1.5;"><span leaf="">常见坑</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <p style="margin: 0; margin-bottom: 14px; font-size: 15px; line-height: 1.85; color: #33404d; letter-spacing: 0.01em;"><span leaf="">最常见的错误是开完会拖到周五才整理，细节已经忘得差不多。更好的做法是</span><strong style="color: #125cc7; font-weight: bold;"><span leaf="">会后 24 小时内发出</span></strong><span leaf="">，趁大家还记得上下文时补充遗漏。</span></p>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 16px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="background-color: #f4f7fc; border: none; border-left-width: 3px; border-left-style: solid; border-left-color: #17a2b8; border-radius: 6px; padding-top: 11px; padding-right: 14px; padding-bottom: 11px; padding-left: 14px;">
+            <p style="margin: 0; font-size: 14px; line-height: 1.75; color: #33404d; text-align: left;"><span leaf="">提醒：把会议录音上传到第三方工具前，先确认公司的数据安全规定。</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 26px;">
+        <tr>
+          <td style="border: none; border-top-width: 1px; border-top-style: solid; border-top-color: #d7e5f4; padding-top: 12px; padding-right: 0; padding-bottom: 0; padding-left: 0;">
+            <p style="margin: 0; margin-bottom: 8px; font-size: 13px; font-weight: bold; color: #6b7c8f; letter-spacing: 0.08em; line-height: 1.6;"><span leaf="">参考资料</span></p>
+            <p style="margin: 0; margin-bottom: 6px; font-size: 12px; line-height: 1.7; color: #6b7c8f; word-break: break-all; text-align: left;"><span leaf="">[1] OpenAI 文档：https://platform.openai.com/docs</span></p>
+          </td>
+        </tr>
+      </table>
+
+      <table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 26px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+        <tr>
+          <td style="background-color: #edf3ff; border: none; border-top-width: 2px; border-top-style: solid; border-top-color: #1677ff; border-radius: 6px; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px;">
+            <p style="margin: 0; margin-bottom: 6px; font-size: 14px; line-height: 1.8; color: #33404d; text-align: left;"><span leaf="">我是 {{作者名}}，{{一句话简介}}。</span></p>
+            <p style="margin: 0; font-size: 14px; line-height: 1.8; color: #33404d; text-align: left;"><span leaf="">觉得这篇有用的话，欢迎点赞、转发、推荐，下篇见。</span></p>
+          </td>
+        </tr>
+      </table>
+
+    </td>
+  </tr>
+</table>
+<!--ARTICLE_CONTENT_END-->
+      </section>
+    </div>
+  </div>
+
+  <script>
+    function setMode(mode) {
+      const container = document.getElementById('preview-container');
+      document.getElementById('btn-pc').classList.toggle('active', mode === 'pc');
+      document.getElementById('btn-mobile').classList.toggle('active', mode === 'mobile');
+      container.classList.toggle('mobile', mode === 'mobile');
+    }
+
+    function isLocalSrc(src) {
+      return src.startsWith('file://') || src.startsWith('/') ||
+        src.startsWith('./') || src.startsWith('../');
+    }
+
+    async function copyArticle() {
+      const btn = document.getElementById('copy-btn');
+      const content = document.getElementById('article-content');
+      const originalText = btn.textContent;
+
+      // 先记录真实渲染尺寸：克隆节点脱离文档后 clientWidth 会变成 0
+      const srcImgs = Array.from(content.querySelectorAll('img'));
+      const sizes = srcImgs.map(img => {
+        const rect = img.getBoundingClientRect();
+        return {
+          local: isLocalSrc(img.getAttribute('src') || ''),
+          w: Math.round(rect.width || img.naturalWidth || 600),
+          h: Math.round(rect.height || img.naturalHeight || 400),
+        };
+      });
+
+      const clone = content.cloneNode(true);
+      clone.querySelectorAll('img').forEach((img, index) => {
+        const info = sizes[index];
+        if (!info || !info.local) return;
+        // 本地路径在公众号里是死图，替换成等比占位图，避免粘贴后裂图
+        const fileName = (srcImgs[index].getAttribute('src') || '本地配图').split('/').pop().split('?')[0];
+        img.src = `https://iph.href.lu/${info.w}x${info.h}?text=${encodeURIComponent(fileName)}`;
+        img.removeAttribute('srcset');
+      });
+
+      const html = clone.innerHTML;
+
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'text/html': new Blob([html], { type: 'text/html' }) })
+        ]);
+      } catch (e) {
+        // 降级方案：execCommand（兼容旧版浏览器或非安全上下文）
+        const el = document.createElement('div');
+        el.setAttribute('contenteditable', 'true');
+        el.style.cssText = 'position:fixed;top:-9999px;left:-9999px;opacity:0';
+        el.innerHTML = html;
+        document.body.appendChild(el);
+        const range = document.createRange();
+        range.selectNodeContents(el);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        document.execCommand('copy');
+        sel.removeAllRanges();
+        document.body.removeChild(el);
+      }
+
+      btn.textContent = '✓ 已复制！';
+      btn.classList.add('copied');
+      setTimeout(() => { btn.textContent = originalText; btn.classList.remove('copied'); }, 1500);
+    }
+  </script>
+</body>
+</html>

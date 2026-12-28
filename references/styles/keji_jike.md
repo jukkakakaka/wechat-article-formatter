@@ -1,0 +1,106 @@
+# 科技极客 · keji
+
+**适用**：产品评测、开发教程、AI 工具、技术科普。白底 + 浅蓝描边，清爽、理性、轻量极客感。
+**样张**：`references/styles/keji_jike.html`
+
+## 令牌
+
+```text
+PRIMARY        #2d7dd2
+PRIMARY_DARK   #1c5fa8
+PRIMARY_SOFT   #eef6fd
+BG             #ffffff
+SURFACE        #f4f8fc
+TITLE          #18222e
+TEXT           #33404d
+MUTED          #6b7c8f
+BORDER         #d7e5f4
+ACCENT         #17a2b8
+CODE_BG        #0f1b2d
+CODE_TEXT      #dbe7f3
+RADIUS         6px
+FONT_HEAD      FONT_SANS（加粗）
+FONT_BODY      FONT_SANS
+FONT_MONO      FONT_MONO（编号、标签、代码）
+```
+
+## 行内标记
+
+| 用途 | style 写法 |
+|------|-----------|
+| 关键词下划线（每段 0–1 处） | `border-bottom-width: 2px; border-bottom-style: solid; border-bottom-color: #2d7dd2; font-weight: bold; color: #18222e;` |
+| 锚点加粗（全文 ≤5） | `color: #1c5fa8; font-weight: bold;` |
+| 浅底高亮（原文 `==xx==`，每段 ≤1） | `background-color: #eef6fd; color: #1c5fa8; padding-left: 4px; padding-right: 4px; border-radius: 3px;` |
+| 术语首现（仅首次） | `color: #1c5fa8;` |
+
+## 标志组件
+
+### 章节标题（等宽编号 + 细竖线）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 28px; margin-bottom: 12px;">
+  <tr>
+    <td style="width: 38px; border: none; vertical-align: middle;">
+      <p style="margin: 0; font-size: 19px; font-weight: bold; color: #1c5fa8; line-height: 1.4; font-family: 'Courier New',Courier,monospace;"><span leaf="">01</span></p>
+    </td>
+    <td style="border: none; vertical-align: middle; padding-left: 10px; border-left-width: 1px; border-left-style: solid; border-left-color: #d7e5f4;">
+      <p style="margin: 0; font-size: 18px; font-weight: bold; color: #18222e; line-height: 1.5;"><span leaf="">章节标题</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+### 深色终端卡（命令 / 输出 / 结论）
+
+```html
+<table border="0" cellpadding="0" cellspacing="0" style="width: 100%; margin-top: 14px; margin-bottom: 16px; border-collapse: separate; border-spacing: 0; border-radius: 6px;">
+  <tr>
+    <td style="background-color: #0f1b2d; border: none; border-radius: 6px; padding-top: 14px; padding-right: 16px; padding-bottom: 14px; padding-left: 16px; text-align: left; word-break: break-all;">
+      <p style="margin: 0; font-size: 12px; line-height: 1.6; color: #6b7c8f; font-family: 'Courier New',Courier,monospace; letter-spacing: 0.08em;"><span leaf="">TERMINAL</span></p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #dbe7f3; font-family: 'Courier New',Courier,monospace;"><span leaf="">$ npm run build</span></p>
+      <p style="margin: 0; font-size: 13px; line-height: 1.65; color: #dbe7f3; font-family: 'Courier New',Courier,monospace;"><span leaf="">　　output: dist/index.html</span></p>
+    </td>
+  </tr>
+</table>
+```
+
+## 完整文章骨架
+
+1. 标题区：2.2 左对齐标题（20px 加粗）+ 标题下双色 2px 短条（`PRIMARY` + `ACCENT`）
+2. 导语：原文开头 `>` → 4.3 引言卡；长文用 2.3 导语卡
+3. 目录卡 2.4（章节 ≥ 3 且长文时可选）
+4. 正文章节：本包「章节标题」→ 正文 3.4 + 关键词下划线 → 浅蓝描边要点卡 5.1 → 代码块 9.1（深底 `#0f1b2d`）/ 行内代码 9.4 → 提示条 9.2
+5. 参考资料 10.2（有外链时）
+6. 签名区 11.2（浅蓝底 `#eef6fd` + 顶部 2px 蓝线）
+7. 行动区 11.1（仅原文已有引导时）
+
+## 文章类型 → 配方
+
+| 文章类型 | 核心组合 | 点缀 |
+|----------|----------|------|
+| 开发教程 / 操作指南 | 左对齐标题 · 章节标题 · 编号步骤卡 5.3 · 代码块 9.1 · 行内代码 | 提示条、要点卡 |
+| AI 工具 / 产品评测 | 左对齐标题 · 章节标题 · 要点卡 ×N · 数据条 | 引用、细线 |
+| 技术原理 / 科普 | 左对齐标题 · 导语卡 · 章节标题 · 正文 · 深色终端卡 | 提示条、引用 |
+| 工具盘点 / 工作流 | 左对齐标题 · 要点卡 ×N · 编号步骤卡 | 标签行（嵌套 table）、代码块 |
+| 排障 / 踩坑复盘 | 左对齐标题 · 章节标题 · 代码块 · 提示条 · 要点卡 | 警示条 |
+
+## Markdown → 排版映射
+
+| Markdown | 用哪个 | 本风格处理 |
+|----------|--------|------------|
+| `# 标题` | 标题区 2.2 | 20px 加粗 `#18222e`，下方 2px 双色短条（42px 蓝 + 12px 青） |
+| `## 章节` | 本包章节标题 | 等宽 `01` + 1px 浅蓝竖线 + 18px 加粗 |
+| `### 子标题` | 3.1 左竖条小标题 | 竖条换 `PRIMARY`，字号 16px |
+| 开头 `>` | 4.3 引言卡 | 浅蓝底 `#eef6fd` |
+| 正文 `>` | 4.1 引用块 | 浅蓝底 `#f4f8fc` + 左 3px 蓝线 |
+| `**加粗**` | 锚点加粗 | `PRIMARY_DARK` 加粗，≤5 处 |
+| `==高亮==` | 浅底高亮 | `#eef6fd` 底、`#1c5fa8` 字 |
+| `++下划线++` / 自动标记 | 关键词下划线 | 2px 蓝线底边 + 加粗，每段 ≤1 处 |
+| ` ```代码``` ` | 9.1 代码块 / 本包终端卡 | 深底 `#0f1b2d`、字 `#dbe7f3`，每行一个 `<p>`，缩进用全角空格 |
+| `` `行内代码` `` | 9.4 行内代码 | 浅蓝底 + `#1c5fa8` 等宽字 |
+| `![说明](url)` | 7.1 单图 | 圆角 6px，有说明才加图注 |
+| `[text](url)` | 10.1 + 10.2 | 上标 `[n]` + 文末参考资料 |
+| `- 列表` / `1. 步骤` | 3.7 / 5.3 编号步骤卡 | 3 步以上用步骤卡（序号用等宽蓝字） |
+| 表格 | 6.1 数据表 | 表头浅蓝底加粗；数据差改用 6.2 三栏数据条 |
+| `---` | 8.1 细线 | `BORDER #d7e5f4` |
+| 文末 | 11.2 签名区 | `#eef6fd` 底 + 顶部 2px 蓝线，圆角 6px |

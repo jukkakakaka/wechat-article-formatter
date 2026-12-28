@@ -1,32 +1,94 @@
-# WeChat Article Formatter (微信公众号精美排版技能)
+# WeChat Article Formatter · 微信公众号排版技能
 
-将普通文本或 Markdown 草稿，转化为符合微信公众号 CSS 兼容性约束、可直接一键复制并粘贴至微信官方编辑器的排版精美 HTML。
+把 Markdown、纯文本、Word（.docx）、HTML 或 PDF 稿件，排成可以直接粘贴进微信公众号编辑器的精美 HTML。
 
-## 🌟 核心功能
+- **10 套风格规范包**：每套都有令牌、标志组件、完整文章骨架、文章类型配方表、Markdown → 组件映射表，外加可直接打开的样张。
+- **自动编排**：章节自动编号（结语用 `∞`，国风用 `壹贰叁`）、导语/引言卡、目录卡、**克制的关键词下划线**（每段最多 1 处、标记段落 ≤75%、锚点加粗 ≤5 处）、长段拆短、中文标点规范化、外链脚注、文末签名区。
+- **输入归一化**：`scripts/ingest.py` 把 `.docx` / `.html` / `.txt` / `.doc` / `.pdf` 转成 Markdown 草稿（docx 零依赖解析，图片自动解包）。
+- **严格校验**：`scripts/check_article.py` 检查微信平台兼容项（`<span leaf="">` 包裹、禁用标签/属性/样式、`a href`、表格属性、圆角、固定宽度、对齐、底色、渐变、标点、下划线密度等），`--strict` 要求 0 错误 0 警告。
+- **本地预览页**：生成的 `{标题}.html` 带「网页 / 手机」切换和「复制到公众号」按钮；复制时本地图片自动换成等比占位图，工具栏不会进入剪贴板。
 
-- **多风格支持**：为不同场景提供「商务精英」、「温情故事」、「科技极客」、「文艺清新」、「知识干货」、「营销推广」等多种预设排版风格。
-- **内置排版预览模式**：生成的 HTML 附带双端视角切换功能，可快速切换“手机预览（390px）”和“电脑预览（677px）”。
-- **一键无缝粘贴**：包含“复制到公众号”剪贴板辅助逻辑，解决传统复制导致的样式丢失、本地图片死图等微信特有兼容性问题。
-- **微信严格兼容**：深度提炼整理微信公众号编辑器（如 `table` 布局适配、禁止外部字体与动画等）的各种隐藏坑点。彻底解放日常排版工作！
+## 目录结构
 
-## 📂 结构说明
+```
+wechat-article-formatter/
+├── SKILL.md                          # 技能入口：内容边界、工作流、自动编排规则、风格决策、红线、交付
+├── references/
+│   ├── wechat-constraints.md         # 微信平台兼容手册（必读）
+│   ├── input-formats.md              # 各种输入格式的归一化与结构推断
+│   ├── style-index.md                # 10 套风格总览与共用令牌命名
+│   ├── components.md                 # 通用内联组件库（全部带 leaf 包裹）
+│   ├── template.html                 # 预览外壳模板
+│   └── styles/
+│       ├── {id}.md                   # 10 份风格规范包：令牌/标志组件/骨架/配方/映射
+│       └── {id}.html                 # 10 份风格样张
+├── scripts/
+│   ├── ingest.py                     # 输入归一化（docx/html/txt/doc/pdf → Markdown）
+│   ├── build_preview.py              # 正文片段 → 预览成品（自动套模板 + 自检）
+│   ├── check_article.py              # 成品/片段校验
+│   └── lint_assets.py                # 组件库/风格包/示例资产体检
+├── examples/                         # 4 份通过严格校验的成品示例
+├── evals/evals.json                  # 评测用例与验收断言
+└── LICENSE
+```
 
-- `SKILL.md`：核心 Prompt 指令和规则定义。在这里查看/调整各种风格体系及技术强制约束。
-- `references/`：关于微信公众号底层 HTML 支持与 CSS 的兼容避坑指南（尤其是各类排版玄学现象的破局方案）。
-- `evals/`：自带技能评测配置文件，快速测试输出排版的稳定性。
+## 快速开始
 
-## 🚀 极速上手
+1. 把整个目录放进所用环境的 skills 目录（或直接作为技能包安装）。
+2. 对模型说「帮我把这篇排成公众号推文」，或指定「用商务风格排版，主色 #1677ff」。
+3. 长文档 / Word / HTML 会先转成 `{标题}.draft.md` 草稿（不打断确认，结构推断会写在交付说明里），再生成正文片段 `{标题}.content.html` 和预览成品 `{标题}.html`。
+4. 浏览器打开 `{标题}.html` → 顶部切换网页 / 手机视角 → 点「复制到公众号」→ 公众号编辑器粘贴。
 
-1. 在具有大模型技能/代码生成能力的环境下安装本技能。
-2. 告诉模型你要排版的文章内容，并提一句："**帮我根据商务风格排版**" 或者 "**转成微信公众号排版**"。
-3. 你将得到一个 `.html` 文件，右键用浏览器打开，即可所见即所得地预览，一键复制后去微信发文！
+## 命令行脚本
 
-## 🧪 Evals 案例展示
+```bash
+# 1. 输入归一化（.md 以外格式）
+python3 scripts/ingest.py "稿件.docx" -o "文章标题.draft.md"
 
-通过 `evals.json` 测试框架生成的三个典型风格排版案例。以完整的浏览器预览外壳呈现，可直接点击下方链接进行真实的网页渲染效果预览（支持查看手机与网页双端视角）：
+# 2. 正文片段 → 预览成品（自动套模板并跑严格自检：0 ERROR 0 WARN 才返回 0）
+python3 scripts/build_preview.py "文章标题.content.html" \
+  --title "文章标题" --style "暗夜极客" -o "文章标题.html"
 
-- 🔗 **[案例一：科技感风格（深色背景、卡片分离、高亮结论）](https://htmlpreview.github.io/?https://github.com/xujundear/wechat-article-formatter/blob/main/examples/eval-1-tech.html)**
-- 🔗 **[案例二：温情散文风格（暖色调、大行距、诗意引用）](https://htmlpreview.github.io/?https://github.com/xujundear/wechat-article-formatter/blob/main/examples/eval-2-warmth.html)**
-- 🔗 **[案例三：营销推广风格（大红色高对比度、编号卡片、价格突出）](https://htmlpreview.github.io/?https://github.com/xujundear/wechat-article-formatter/blob/main/examples/eval-3-promo.html)**
+# 3. 单独校验成品 / 片段
+python3 scripts/check_article.py "文章标题.html" --strict
+python3 scripts/check_article.py "片段.html" --fragment
 
-> 💡 *提示：点击链接后，由于采用了 Github HTML 渲染服务，加载可能需要等待 1~3 秒钟。加载完成后可点击顶部工具栏进行体验。*
+# 4. 维护技能资产时体检全部风格包 / 组件 / 样张 / 示例
+python3 scripts/lint_assets.py --strict
+```
+
+### 校验器检查什么
+
+**ERROR（会被微信过滤或导致样式丢失）**
+
+- 禁用标签：`style/script/div/link/表单/音视频/iframe/meta/head/body/html`、SVG 动画标签
+- 禁用属性与写法：`class`、`id`、`on*`、属性引号被反斜杠转义、正文 `<a href>`
+- 危险样式：`position: fixed/absolute/sticky`、`float`、`@media/@keyframes/@import`、`display: grid`、`var(--x)`、外链字体、外链背景图、`white-space: pre/pre-wrap`
+- 文字未包 `<span leaf="">`（含嵌套 strong/span/单元格内文字）
+- 表格：缺 `border="0" cellpadding="0" cellspacing="0"`、`td/th` 缺 `border` 声明、圆角 table 缺 `border-collapse: separate; border-spacing: 0;`
+- 固定宽度 > 350px；内容层为空
+
+**WARN（交付前用 `--strict` 清零）**
+
+- 中文语境半角标点与英文直引号（代码区不计）
+- 最外层无底色、顶层未显式 `text-align`、文字使用渐变底
+- 关键词下划线超过上限（划线数 > 段落数或标记段落 > 75%）、`<strong>` 锚点 > 5 处
+- `<strong>` 上写了 `font-size`/`border-bottom`、`display:inline-block`、`overflow:hidden`、`box-shadow`、`z-index`/动画/`transition`/`transform`/`calc`、伪类伪元素
+- 图片未写 `max-width` 或写了 `width:100%`、固定宽度 ≥150px 未配 `max-width`
+
+**不做的事**：校验器不判断"是否改写原文"——这条靠流程约束（`SKILL.md` 第一节）；`evals.json` 里有关联断言。
+
+## 示例
+
+四份通过 `lint_assets.py --strict` 的成品示例（点击可在浏览器预览外壳里查看）：
+
+- [案例一：暗夜极客风（白底 + 深色卡片、章节编号、外链/签名完整流程）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-1-tech.html)
+- [案例二：温情故事风（暖色、大行距、柔和引用卡、长段拆短）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-2-warmth.html)
+- [案例三：营销推广风（红色 Banner、卖点卡、价格区、行动按钮）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-3-promo.html)
+- [案例四：知识干货风 + 品牌色 #1677ff（长文编号章节、目录卡、步骤卡、代码块、外链脚注、签名区）](https://htmlpreview.github.io/?https://github.com/jukkakakaka/wechat-article-formatter/blob/main/examples/eval-4-guide.html)
+
+> 页面由 GitHub 的 HTML 渲染服务加载，首次打开可能需要等待 1–3 秒。
+
+## 许可
+
+本项目遵循仓库中的 [LICENSE](LICENSE)。
